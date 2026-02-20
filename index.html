@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Influencer Pricing Calculator — TKOC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & SCOPE — Viral Coach Design System
+   ═══════════════════════════════════════════ */
+#tkoc-cpm-root *, #tkoc-cpm-root *::before, #tkoc-cpm-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#tkoc-cpm-root {
+  --primary: #9A4CFF;
+  --primary-dark: #7B2DFF;
+  --primary-light: #B47AFF;
+  --primary-bg: #F3ECFF;
+  --primary-rgb: 154, 76, 255;
+  --bg: #FFFFFF;
+  --bg-secondary: #FAFAFA;
+  --bg-input: #F7F7F9;
+  --text-primary: #1A1A2E;
+  --text-secondary: #555568;
+  --text-muted: #8E8EA0;
+  --border: #E8E8EE;
+  --border-card: #EBEBF0;
+  --success: #22C55E;
+  --success-bg: #ECFDF5;
+  --warning: #F59E0B;
+  --warning-bg: #FFF7ED;
+  --danger: #EF4444;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 8px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-purple: 0 4px 20px rgba(154, 76, 255, 0.25);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 15px;
+  min-height: 100vh;
+  padding: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Full-page background when standalone */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+}
+
+/* ═══ LAYOUT ═══ */
+#tkoc-cpm-root .cpm-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+@media (min-width: 769px) {
+  #tkoc-cpm-root .cpm-container {
+    padding-bottom: 40px;
+  }
+}
+
+/* ═══ HEADER ═══ */
+#tkoc-cpm-root .cpm-header {
+  text-align: center;
+  padding: 24px 0 32px;
+}
+
+#tkoc-cpm-root .cpm-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+#tkoc-cpm-root .cpm-logo svg {
+  width: 140px;
+  height: auto;
+}
+
+#tkoc-cpm-root .cpm-header h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+#tkoc-cpm-root .cpm-header h1 span {
+  color: var(--primary);
+}
+
+#tkoc-cpm-root .cpm-header p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 400;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ═══ CARDS ═══ */
+#tkoc-cpm-root .card {
+  background: var(--bg);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+#tkoc-cpm-root .card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+#tkoc-cpm-root .card-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#tkoc-cpm-root .card-title .icon {
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  #tkoc-cpm-root .card {
+    padding: 24px 20px;
+  }
+}
+
+/* ═══ FORM ELEMENTS ═══ */
+#tkoc-cpm-root label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#tkoc-cpm-root .field {
+  margin-bottom: 18px;
+}
+
+#tkoc-cpm-root .field:last-child {
+  margin-bottom: 0;
+}
+
+#tkoc-cpm-root input[type="text"],
+#tkoc-cpm-root input[type="number"],
+#tkoc-cpm-root select {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#tkoc-cpm-root input:focus,
+#tkoc-cpm-root select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.18);
+}
+
+#tkoc-cpm-root input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+#tkoc-cpm-root select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238E8EA0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+#tkoc-cpm-root select option {
+  background: #FFFFFF;
+  color: var(--text-primary);
+}
+
+/* Row layout */
+#tkoc-cpm-root .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 400px) {
+  #tkoc-cpm-root .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══ TOGGLE (Micro/Macro) ═══ */
+#tkoc-cpm-root .toggle-group {
+  display: flex;
+  background: var(--bg-input);
+  border-radius: var(--radius-xs);
+  border: 2px solid var(--border);
+  overflow: hidden;
+}
+
+#tkoc-cpm-root .toggle-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+
+#tkoc-cpm-root .toggle-btn.active {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+
+#tkoc-cpm-root .toggle-btn:not(.active):hover {
+  background: rgba(0,0,0,0.02);
+}
+
+/* ═══ PLATFORM SELECTOR ═══ */
+#tkoc-cpm-root .platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+#tkoc-cpm-root .platform-btn {
+  padding: 10px 8px;
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+
+#tkoc-cpm-root .platform-btn.active {
+  background: var(--primary-bg);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#tkoc-cpm-root .platform-btn:not(.active):hover {
+  border-color: #D0D0E0;
+  background: var(--bg-secondary);
+}
+
+/* ═══ ACCORDION ═══ */
+#tkoc-cpm-root .accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--bg);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+#tkoc-cpm-root .accordion-trigger:hover {
+  box-shadow: var(--shadow-md);
+}
+
+#tkoc-cpm-root .accordion-trigger .arrow {
+  transition: transform 0.3s;
+  color: var(--primary);
+  font-size: 12px;
+}
+
+#tkoc-cpm-root .accordion-trigger.open .arrow {
+  transform: rotate(180deg);
+}
+
+#tkoc-cpm-root .accordion-trigger.open {
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin-bottom: 0;
+  border-bottom-color: transparent;
+}
+
+#tkoc-cpm-root .accordion-body {
+  display: none;
+  background: var(--bg);
+  border: 1px solid var(--border-card);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+#tkoc-cpm-root .accordion-body.open {
+  display: block;
+}
+
+/* ═══ HINT / HELPER ═══ */
+#tkoc-cpm-root .hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+#tkoc-cpm-root .cpm-suggestion {
+  display: inline-block;
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 6px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+#tkoc-cpm-root .cpm-suggestion:hover {
+  background: rgba(var(--primary-rgb), 0.15);
+}
+
+/* ═══ INFO BOX ═══ */
+#tkoc-cpm-root .info-box {
+  background: var(--primary-bg);
+  border: 1px solid rgba(var(--primary-rgb), 0.15);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+#tkoc-cpm-root .info-box strong {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+/* ═══ RESULTS PANEL ═══ */
+#tkoc-cpm-root .results-panel {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, #FFFFFF 100%);
+  border: 1px solid rgba(var(--primary-rgb), 0.12);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-md);
+  animation: tkoc-fadeIn 0.4s ease;
+}
+
+#tkoc-cpm-root .result-main {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+#tkoc-cpm-root .result-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+#tkoc-cpm-root .result-value {
+  font-size: clamp(36px, 8vw, 52px);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+#tkoc-cpm-root .result-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+#tkoc-cpm-root .result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+#tkoc-cpm-root .result-row:last-child {
+  border-bottom: none;
+}
+
+#tkoc-cpm-root .result-row .rr-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+#tkoc-cpm-root .result-row .rr-value {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-align: right;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#tkoc-cpm-root .result-row.highlight {
+  padding: 12px 0;
+}
+
+#tkoc-cpm-root .result-row.highlight .rr-value {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* ═══ BUTTONS ═══ */
+#tkoc-cpm-root .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-xs);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#tkoc-cpm-root .btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-purple);
+}
+
+#tkoc-cpm-root .btn-primary:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 6px 24px rgba(var(--primary-rgb), 0.35);
+  transform: translateY(-1px);
+}
+
+#tkoc-cpm-root .btn-primary:active {
+  transform: translateY(0);
+}
+
+#tkoc-cpm-root .btn-ghost {
+  background: var(--primary-bg);
+  color: var(--primary);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+}
+
+#tkoc-cpm-root .btn-ghost:hover {
+  background: rgba(var(--primary-rgb), 0.12);
+}
+
+#tkoc-cpm-root .btn-sm {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* Sticky calculate button (mobile only) */
+#tkoc-cpm-root .sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  gap: 8px;
+}
+
+@media (min-width: 769px) {
+  #tkoc-cpm-root .sticky-bar {
+    display: none;
+  }
+}
+
+#tkoc-cpm-root .sticky-bar .btn-primary {
+  flex: 1;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Desktop calculate button */
+#tkoc-cpm-root .desktop-calc-bar {
+  display: none;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 769px) {
+  #tkoc-cpm-root .desktop-calc-bar {
+    display: flex;
+    gap: 8px;
+  }
+  #tkoc-cpm-root .desktop-calc-bar .btn-primary {
+    flex: 1;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+/* Action bar */
+#tkoc-cpm-root .action-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+#tkoc-cpm-root .action-bar .btn {
+  flex: 1;
+  min-width: 100px;
+}
+
+@media (max-width: 400px) {
+  #tkoc-cpm-root .action-bar {
+    flex-direction: column;
+  }
+  #tkoc-cpm-root .action-bar .btn {
+    min-width: unset;
+  }
+}
+
+/* ═══ TOAST ═══ */
+#tkoc-cpm-root .toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 2000;
+  white-space: nowrap;
+  box-shadow: var(--shadow-purple);
+}
+
+#tkoc-cpm-root .toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ═══ SEPARATOR ═══ */
+#tkoc-cpm-root .sep {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+
+/* ═══ PRESET CHIPS ═══ */
+#tkoc-cpm-root .preset-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+#tkoc-cpm-root .preset-chip {
+  padding: 6px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+#tkoc-cpm-root .preset-chip:hover {
+  background: var(--primary-bg);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#tkoc-cpm-root .preset-chip.active {
+  background: var(--primary-bg);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ═══ HELPER BADGE ═══ */
+#tkoc-cpm-root .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#tkoc-cpm-root .badge-micro {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+#tkoc-cpm-root .badge-macro {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+/* ═══ FOOTER ═══ */
+#tkoc-cpm-root .cpm-footer {
+  text-align: center;
+  padding: 32px 20px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+
+#tkoc-cpm-root .cpm-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ═══ SCROLLBAR ═══ */
+#tkoc-cpm-root ::-webkit-scrollbar {
+  width: 6px;
+}
+
+#tkoc-cpm-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#tkoc-cpm-root ::-webkit-scrollbar-thumb {
+  background: rgba(var(--primary-rgb), 0.2);
+  border-radius: 3px;
+}
+
+/* ═══ RANGE SLIDER ═══ */
+#tkoc-cpm-root input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  outline: none;
+  border: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+#tkoc-cpm-root input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
+  border: 3px solid #FFFFFF;
+}
+
+#tkoc-cpm-root input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
+}
+
+/* ═══ RANGE + VALUE DISPLAY ═══ */
+#tkoc-cpm-root .range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#tkoc-cpm-root .range-row input[type="range"] {
+  flex: 1;
+}
+
+#tkoc-cpm-root .range-val {
+  min-width: 48px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ═══ NUMBER INPUT ARROWS HIDE ═══ */
+#tkoc-cpm-root input[type="number"]::-webkit-inner-spin-button,
+#tkoc-cpm-root input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#tkoc-cpm-root input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes tkoc-fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ CAMPAIGN PRESET SELECTOR ═══ */
+#tkoc-cpm-root .campaign-presets {
+  margin-bottom: 16px;
+}
+
+/* ═══ MODE TOGGLE (3-col) ═══ */
+#tkoc-cpm-root .mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+#tkoc-cpm-root .mode-toggle .toggle-btn {
+  padding: 14px 8px;
+  line-height: 1.3;
+  text-align: center;
+  font-size: 13px;
+}
+#tkoc-cpm-root .mode-toggle .toggle-btn small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+/* ═══ RECOMMENDATION BADGES ═══ */
+#tkoc-cpm-root .rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+  margin-right: 4px;
+  transition: all var(--transition);
+}
+#tkoc-cpm-root .rec-good {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+#tkoc-cpm-root .rec-avg {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+#tkoc-cpm-root .rec-high {
+  background: #FEF2F2;
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+#tkoc-cpm-root .rec-container {
+  min-height: 22px;
+}
+
+/* ═══ MODE CARD TRANSITIONS ═══ */
+#tkoc-cpm-root [data-show-mode] {
+  animation: tkoc-fadeIn 0.3s ease;
+}
+
+/* ═══ INFO BOX TABLE ═══ */
+#tkoc-cpm-root .info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12px;
+}
+#tkoc-cpm-root .info-table th,
+#tkoc-cpm-root .info-table td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
+}
+#tkoc-cpm-root .info-table th {
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+</style>
+</head>
+<body>
+
+<div id="tkoc-cpm-root">
+  <div class="cpm-container">
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="cpm-header">
+      <div class="cpm-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500" aria-label="TKOC logo">
+          <defs>
+            <linearGradient id="tkoc-grad" x1="214.55" y1="285.06" x2="214.55" y2="218.01" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#c496ff"/>
+              <stop offset=".22" stop-color="#ad6eff"/>
+              <stop offset=".41" stop-color="#9f55ff"/>
+              <stop offset=".52" stop-color="#9a4cff"/>
+            </linearGradient>
+            <linearGradient id="tkoc-grad-2" x1="278.1" x2="278.1" xlink:href="#tkoc-grad"/>
+            <linearGradient id="tkoc-grad-3" x1="346.86" y1="285.73" x2="346.86" y2="217.06" xlink:href="#tkoc-grad"/>
+            <linearGradient id="tkoc-grad-4" x1="420.31" y1="285.54" x2="420.31" y2="217.25" xlink:href="#tkoc-grad"/>
+            <linearGradient id="tkoc-grad-5" x1="71.46" y1="302.94" x2="132.6" y2="197.06" gradientUnits="userSpaceOnUse">
+              <stop offset=".09" stop-color="#d7b8ff"/>
+              <stop offset=".21" stop-color="#c497ff"/>
+              <stop offset=".38" stop-color="#ad6eff"/>
+              <stop offset=".51" stop-color="#9f55ff"/>
+              <stop offset=".59" stop-color="#9a4cff"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <path fill="url(#tkoc-grad)" d="M240.48,218.01v13.08h-17.76v53.96h-16.33v-53.96h-17.76v-13.08h51.86Z"/>
+            <path fill="url(#tkoc-grad-2)" d="M287.56,285.06l-22.54-29.6v29.6h-16.33v-67.04h16.33v29.41l22.35-29.41h19.2l-25.98,32.85,26.93,34.19h-19.96Z"/>
+            <path fill="url(#tkoc-grad-3)" d="M329.63,281.33c-5.25-2.93-9.42-7.02-12.51-12.27-3.09-5.25-4.63-11.16-4.63-17.72s1.54-12.45,4.63-17.67c3.09-5.22,7.26-9.3,12.51-12.22,5.25-2.93,11.03-4.39,17.33-4.39s12.08,1.47,17.33,4.39c5.25,2.93,9.39,7.01,12.41,12.22,3.02,5.22,4.54,11.11,4.54,17.67s-1.53,12.46-4.58,17.72c-3.06,5.25-7.2,9.34-12.42,12.27-5.22,2.93-10.98,4.39-17.29,4.39s-12.08-1.46-17.33-4.39ZM359.81,265.48c3.21-3.56,4.82-8.28,4.82-14.13s-1.61-10.65-4.82-14.18c-3.22-3.53-7.5-5.3-12.84-5.3s-9.73,1.75-12.94,5.25-4.82,8.25-4.82,14.23,1.61,10.65,4.82,14.18c3.22,3.53,7.53,5.3,12.94,5.3s9.63-1.78,12.84-5.35Z"/>
+            <path fill="url(#tkoc-grad-4)" d="M391.85,233.72c2.87-5.19,6.86-9.23,11.99-12.13,5.12-2.9,10.94-4.35,17.43-4.35,7.96,0,14.77,2.1,20.44,6.3,5.67,4.2,9.45,9.93,11.37,17.19h-17.95c-1.34-2.8-3.23-4.93-5.68-6.4-2.45-1.46-5.24-2.2-8.36-2.2-5.03,0-9.11,1.75-12.22,5.25-3.12,3.5-4.68,8.18-4.68,14.04s1.56,10.54,4.68,14.04c3.12,3.5,7.19,5.25,12.22,5.25,3.12,0,5.91-.73,8.36-2.2s4.35-3.6,5.68-6.4h17.95c-1.91,7.26-5.7,12.97-11.37,17.14-5.67,4.17-12.48,6.26-20.44,6.26-6.49,0-12.3-1.45-17.43-4.35-5.13-2.9-9.12-6.92-11.99-12.08-2.86-5.16-4.3-11.05-4.3-17.67s1.43-12.53,4.3-17.72Z"/>
+          </g>
+          <path fill="url(#tkoc-grad-5)" d="M119.87,236.49l-17.85-21.7-17.85,21.7-37.25-25.27v77.56h110.19v-77.56l-37.25,25.27ZM145.86,277.53H58.2v-45.06l28.16,19.11,15.67-19.06,15.67,19.06,28.16-19.11v45.06Z"/>
+        </svg>
+      </div>
+      <h1>Influencer <span>Pricing</span> Calculator</h1>
+      <p id="headerSubtitle">Calcula cuánto debe cobrar un influencer basado en CPM (coste por mil impresiones).</p>
+    </header>
+
+    <!-- ═══ MODE SELECTOR ═══ -->
+    <div class="card" style="text-align:center;">
+      <div class="card-title" style="justify-content:center;"><span class="icon">📐</span> Modo de cálculo</div>
+      <div class="toggle-group mode-toggle" id="modeToggle" role="radiogroup" aria-label="Modo de cálculo">
+        <button type="button" class="toggle-btn active" data-mode="cpm" role="radio" aria-checked="true">💰 CPM<small>Coste por mil</small></button>
+        <button type="button" class="toggle-btn" data-mode="cpe" role="radio" aria-checked="false">❤️ CPE<small>Coste por engagement</small></button>
+        <button type="button" class="toggle-btn" data-mode="cpa" role="radio" aria-checked="false">🎯 CPA<small>Coste por conversión</small></button>
+      </div>
+    </div>
+
+    <!-- ═══ CAMPAIGN PRESETS ═══ -->
+    <div class="campaign-presets">
+      <label>Preset de campaña</label>
+      <div class="preset-row" id="presetRow"></div>
+    </div>
+
+    <!-- ═══ SECTION: CONFIG BÁSICA ═══ -->
+    <div class="card">
+      <div class="card-title"><span class="icon">⚙️</span> Configuración</div>
+
+      <div class="field">
+        <label id="labelPlatform">Plataforma principal</label>
+        <div class="platform-grid" id="platformGrid" role="radiogroup" aria-labelledby="labelPlatform">
+          <button type="button" class="platform-btn active" data-platform="tiktok" role="radio" aria-checked="true">TikTok</button>
+          <button type="button" class="platform-btn" data-platform="instagram" role="radio" aria-checked="false">Instagram</button>
+          <button type="button" class="platform-btn" data-platform="youtube" role="radio" aria-checked="false">YouTube</button>
+          <button type="button" class="platform-btn" data-platform="mix" role="radio" aria-checked="false">Mix</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="labelTier">Tier del influencer</label>
+        <div class="toggle-group" id="tierToggle" role="radiogroup" aria-labelledby="labelTier">
+          <button type="button" class="toggle-btn active" data-tier="micro" role="radio" aria-checked="true">Micro <span class="badge badge-micro">1K–100K</span></button>
+          <button type="button" class="toggle-btn" data-tier="macro" role="radio" aria-checked="false">Macro <span class="badge badge-macro">100K+</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: VÍDEO (CPM mode) ═══ -->
+    <div class="card" data-show-mode="cpm">
+      <div class="card-title"><span class="icon">🎬</span> Vídeo (Reels / TikTok / Shorts)</div>
+
+      <div class="row">
+        <div class="field">
+          <label for="videoPieces">Nº de piezas</label>
+          <input type="text" id="videoPieces" inputmode="numeric" value="1" placeholder="1" aria-label="Número de piezas de vídeo">
+        </div>
+        <div class="field">
+          <label for="videoImpressions">Impr. media / pieza</label>
+          <input type="text" id="videoImpressions" inputmode="numeric" value="50000" placeholder="50.000" aria-label="Impresiones medias por pieza de vídeo">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="videoCPM">CPM objetivo (€)</label>
+          <input type="text" id="videoCPM" inputmode="decimal" value="" placeholder="—" aria-label="CPM objetivo para vídeo">
+          <div class="cpm-suggestion" id="videoCPMSuggestion" role="button" tabindex="0" title="Click para aplicar este CPM sugerido">—</div>
+          <div class="rec-container" id="videoCPMRec"></div>
+        </div>
+        <div class="field">
+          <label for="videoAdjust">Ajuste manual (%)</label>
+          <input type="text" id="videoAdjust" inputmode="decimal" value="0" placeholder="0" aria-label="Ajuste porcentual para vídeo">
+          <div class="hint">+/- sobre CPM base</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: STORIES (CPM mode) ═══ -->
+    <div class="card" data-show-mode="cpm">
+      <div class="card-title"><span class="icon">📱</span> Stories</div>
+
+      <div class="row">
+        <div class="field">
+          <label for="storySets">Nº de sets</label>
+          <input type="text" id="storySets" inputmode="numeric" value="0" placeholder="0" aria-label="Número de sets de stories">
+        </div>
+        <div class="field">
+          <label for="storyImpressions">Impr. media / set</label>
+          <input type="text" id="storyImpressions" inputmode="numeric" value="15000" placeholder="15.000" aria-label="Impresiones medias por set de stories">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="storyCPM">CPM stories (€)</label>
+          <input type="text" id="storyCPM" inputmode="decimal" value="" placeholder="—" aria-label="CPM objetivo para stories">
+          <div class="cpm-suggestion" id="storyCPMSuggestion" role="button" tabindex="0" title="Click para aplicar este CPM sugerido">—</div>
+          <div class="rec-container" id="storyCPMRec"></div>
+        </div>
+        <div class="field">
+          <label for="storyDiscount">Dcto. stories vs vídeo (%)</label>
+          <input type="text" id="storyDiscount" inputmode="decimal" value="30" placeholder="30" aria-label="Descuento stories respecto a vídeo">
+          <div class="hint">Habitual: 25-40%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: ENGAGEMENT (CPE mode) ═══ -->
+    <div class="card" data-show-mode="cpe" style="display:none">
+      <div class="card-title"><span class="icon">❤️</span> Engagement</div>
+
+      <div class="row">
+        <div class="field">
+          <label for="cpeFollowers">Seguidores del creador</label>
+          <input type="text" id="cpeFollowers" inputmode="numeric" value="50000" placeholder="50.000">
+          <div class="hint">Total de seguidores en la plataforma</div>
+        </div>
+        <div class="field">
+          <label for="cpeEngRate">Tasa de engagement (%)</label>
+          <input type="text" id="cpeEngRate" inputmode="decimal" value="" placeholder="—">
+          <div class="cpm-suggestion" id="cpeEngRateSug" role="button" tabindex="0">—</div>
+          <div class="rec-container" id="cpeEngRateRec"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="cpePosts">Nº de publicaciones</label>
+          <input type="text" id="cpePosts" inputmode="numeric" value="1" placeholder="1">
+        </div>
+        <div class="field">
+          <label for="cpeTargetCPE">CPE objetivo (€)</label>
+          <input type="text" id="cpeTargetCPE" inputmode="decimal" value="" placeholder="—">
+          <div class="cpm-suggestion" id="cpeCPESug" role="button" tabindex="0">—</div>
+          <div class="rec-container" id="cpeCPERec"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: CONVERSIONES (CPA mode) ═══ -->
+    <div class="card" data-show-mode="cpa" style="display:none">
+      <div class="card-title"><span class="icon">🎯</span> Conversiones</div>
+
+      <div class="row">
+        <div class="field">
+          <label for="cpaReach">Impresiones esperadas</label>
+          <input type="text" id="cpaReach" inputmode="numeric" value="50000" placeholder="50.000">
+          <div class="hint">Impresiones totales esperadas del contenido</div>
+        </div>
+        <div class="field">
+          <label for="cpaPosts">Nº de publicaciones</label>
+          <input type="text" id="cpaPosts" inputmode="numeric" value="1" placeholder="1">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="cpaCTR">CTR estimado (%)</label>
+          <input type="text" id="cpaCTR" inputmode="decimal" value="" placeholder="—">
+          <div class="cpm-suggestion" id="cpaCTRSug" role="button" tabindex="0">—</div>
+          <div class="rec-container" id="cpaCTRRec"></div>
+        </div>
+        <div class="field">
+          <label for="cpaConvRate">Tasa de conversión (%)</label>
+          <input type="text" id="cpaConvRate" inputmode="decimal" value="" placeholder="—">
+          <div class="cpm-suggestion" id="cpaConvSug" role="button" tabindex="0">—</div>
+          <div class="rec-container" id="cpaConvRec"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cpaTargetCPA">CPA objetivo (€ / conversión)</label>
+        <input type="text" id="cpaTargetCPA" inputmode="decimal" value="" placeholder="—">
+        <div class="cpm-suggestion" id="cpaCPASug" role="button" tabindex="0">—</div>
+        <div class="rec-container" id="cpaCPARec"></div>
+      </div>
+    </div>
+
+    <!-- ═══ INFO BOXES (per mode) ═══ -->
+    <div class="info-box" data-show-mode="cpm" id="infoCPM">
+      <strong>📊 Referencia de mercado CPM (2025-2026)</strong>
+      <table class="info-table">
+        <tr><th>Plataforma</th><th>Micro</th><th>Macro</th></tr>
+        <tr><td>TikTok</td><td><span class="rec-badge rec-good">€3-5</span> <span class="rec-badge rec-avg">€5-8</span></td><td><span class="rec-badge rec-good">€5-8</span> <span class="rec-badge rec-avg">€8-14</span></td></tr>
+        <tr><td>Instagram</td><td><span class="rec-badge rec-good">€4-8</span> <span class="rec-badge rec-avg">€8-12</span></td><td><span class="rec-badge rec-good">€5-10</span> <span class="rec-badge rec-avg">€10-18</span></td></tr>
+        <tr><td>YouTube</td><td><span class="rec-badge rec-good">€9-15</span> <span class="rec-badge rec-avg">€15-18</span></td><td><span class="rec-badge rec-good">€10-20</span> <span class="rec-badge rec-avg">€20-28</span></td></tr>
+      </table>
+      <div style="margin-top:10px"><strong>¿Derechos/Exclusividad?</strong> Encarecen porque el creador cede el uso de su imagen. <strong>¿Duración?</strong> Más tiempo en paid ads = más valor.</div>
+    </div>
+
+    <div class="info-box" data-show-mode="cpe" id="infoCPE" style="display:none">
+      <strong>❤️ ¿Qué es el CPE?</strong> Coste por engagement (like, comment, share, save). Se usa cuando el objetivo es interacción real, no solo alcance.
+      <table class="info-table">
+        <tr><th>Plataforma</th><th>CPE medio</th><th>Eng. Rate Micro</th><th>Eng. Rate Macro</th></tr>
+        <tr><td>TikTok</td><td>€0.15-0.20</td><td>5-7%</td><td>3-5%</td></tr>
+        <tr><td>Instagram</td><td>€0.30-0.50</td><td>2-4%</td><td>1-2%</td></tr>
+        <tr><td>YouTube</td><td>€0.03-0.05</td><td>3-5%</td><td>1.5-2.5%</td></tr>
+      </table>
+      <div style="margin-top:10px"><strong>YouTube tiene CPE más bajo</strong> porque los vídeos largos acumulan más interacciones por vista.</div>
+    </div>
+
+    <div class="info-box" data-show-mode="cpa" id="infoCPA" style="display:none">
+      <strong>🎯 ¿Qué es el CPA?</strong> Coste por acción/conversión (compra, registro, descarga). Se usa cuando el objetivo es performance directo.
+      <table class="info-table">
+        <tr><th>Métrica</th><th>Rango habitual</th><th>Bueno</th></tr>
+        <tr><td>CTR influencer</td><td>0.5-2%</td><td>&gt;1%</td></tr>
+        <tr><td>Conversión</td><td>1-2%</td><td>&gt;1.5%</td></tr>
+        <tr><td>CPA</td><td>€10-25</td><td>&lt;€12</td></tr>
+      </table>
+      <div style="margin-top:10px"><strong>ROI medio:</strong> Por cada €1 invertido en influencer marketing se generan ~€5.78 en valor.</div>
+    </div>
+
+    <!-- ═══ ACCORDION: AJUSTES AVANZADOS ═══ -->
+    <button type="button" class="accordion-trigger" id="advancedTrigger" aria-expanded="false" aria-controls="advancedBody">
+      <span>🎛️ Ajustes avanzados</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="accordion-body" id="advancedBody" role="region" aria-labelledby="advancedTrigger">
+
+      <!-- Match audiencia -->
+      <div class="field">
+        <label for="matchAudience">Match de audiencia</label>
+        <div class="range-row">
+          <input type="range" id="matchAudience" min="10" max="100" value="75" aria-label="Porcentaje de match de audiencia">
+          <span class="range-val" id="matchAudienceVal">75%</span>
+        </div>
+        <div class="hint">% de la audiencia que es tu target real. Reduce impresiones efectivas.</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Penalización bots -->
+      <div class="field">
+        <label for="botPenalty">Penalización calidad / bots</label>
+        <div class="range-row">
+          <input type="range" id="botPenalty" min="0" max="60" value="10" aria-label="Porcentaje de penalización por bots">
+          <span class="range-val" id="botPenaltyVal">10%</span>
+        </div>
+        <div class="hint">Reduce impresiones por audiencia no real. Micro: ~5-10%. Macro: ~10-25%.</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Derechos / Ads / Whitelisting -->
+      <div class="row">
+        <div class="field">
+          <label for="rightsSelect">Derechos / Ads / Whitelisting</label>
+          <select id="rightsSelect" aria-label="Nivel de derechos de uso">
+            <option value="0">Sin derechos</option>
+            <option value="15">Orgánico (+15%)</option>
+            <option value="30" selected>Paid ads (+30%)</option>
+            <option value="50">Full rights (+50%)</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="field" id="rightsCustomField" style="display:none">
+          <label for="rightsCustom">% Custom</label>
+          <input type="text" id="rightsCustom" inputmode="decimal" value="30" placeholder="30" aria-label="Porcentaje custom de derechos">
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Exclusividad -->
+      <div class="row">
+        <div class="field">
+          <label for="exclusivitySelect">Exclusividad</label>
+          <select id="exclusivitySelect" aria-label="Nivel de exclusividad">
+            <option value="0" selected>Sin exclusividad</option>
+            <option value="15">Sector (+15%)</option>
+            <option value="25">Categoría (+25%)</option>
+            <option value="40">Total (+40%)</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="field" id="exclusivityCustomField" style="display:none">
+          <label for="exclusivityCustom">% Custom</label>
+          <input type="text" id="exclusivityCustom" inputmode="decimal" value="20" placeholder="20" aria-label="Porcentaje custom de exclusividad">
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Duración de uso -->
+      <div class="field">
+        <label for="usageDuration">Duración de uso del contenido</label>
+        <select id="usageDuration" aria-label="Duración de derechos de uso">
+          <option value="0">Solo campaña (sin uplift)</option>
+          <option value="10" selected>3 meses (+10%)</option>
+          <option value="20">6 meses (+20%)</option>
+          <option value="35">12 meses (+35%)</option>
+          <option value="50">Perpetuo (+50%)</option>
+        </select>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Fee fijo -->
+      <div class="field">
+        <label for="fixedFee">Fee fijo (producción / gestión) €</label>
+        <input type="text" id="fixedFee" inputmode="decimal" value="0" placeholder="0" aria-label="Fee fijo en euros">
+        <div class="hint">Costes de producción, briefing, gestión, desplazamiento…</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Fee management -->
+      <div class="field">
+        <label for="managementFee">Fee management / agencia (%)</label>
+        <input type="text" id="managementFee" inputmode="decimal" value="0" placeholder="0" aria-label="Porcentaje de fee de management">
+        <div class="hint">Si trabajas con agencia, habitual: 15-20%.</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Urgencia -->
+      <div class="field">
+        <label for="urgencySelect">Urgencia</label>
+        <select id="urgencySelect" aria-label="Nivel de urgencia">
+          <option value="0" selected>Normal</option>
+          <option value="15">Rápido (+15%)</option>
+          <option value="30">Exprés (+30%)</option>
+        </select>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Revisiones -->
+      <div class="field">
+        <label for="revisionsSelect">Revisiones incluidas</label>
+        <select id="revisionsSelect" aria-label="Número de revisiones">
+          <option value="0" selected>1 revisión (estándar)</option>
+          <option value="5">2 revisiones (+5%)</option>
+          <option value="10">3+ revisiones (+10%)</option>
+        </select>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Redondeo -->
+      <div class="field">
+        <label for="roundingSelect">Redondeo</label>
+        <select id="roundingSelect" aria-label="Redondeo del precio final">
+          <option value="1">Sin redondeo</option>
+          <option value="5">A múltiplos de 5 €</option>
+          <option value="10">A múltiplos de 10 €</option>
+          <option value="25" selected>A múltiplos de 25 €</option>
+          <option value="50">A múltiplos de 50 €</option>
+          <option value="100">A múltiplos de 100 €</option>
+        </select>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- IVA -->
+      <div class="row">
+        <div class="field">
+          <label for="vatMode">Mostrar precio</label>
+          <select id="vatMode" aria-label="Modo de IVA">
+            <option value="net" selected>Neto (sin IVA)</option>
+            <option value="gross">Bruto (con IVA)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vatRate">Tipo IVA (%)</label>
+          <input type="text" id="vatRate" inputmode="decimal" value="21" placeholder="21" aria-label="Tipo de IVA">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ DESKTOP CALCULATE BUTTON ═══ -->
+    <div class="desktop-calc-bar">
+      <button type="button" class="btn btn-primary" id="btnCalculateDesktop">🧮 Calcular</button>
+    </div>
+
+    <!-- ═══ RESULTS ═══ -->
+    <div class="results-panel" id="resultsPanel">
+      <div class="result-main">
+        <div class="result-label">Total recomendado</div>
+        <div class="result-value" id="resultTotal">—</div>
+        <div class="result-sub" id="resultVatLabel">Neto (sin IVA)</div>
+      </div>
+
+      <div id="resultRows">
+        <div class="result-row">
+          <span class="rr-label">Base vídeo</span>
+          <span class="rr-value" id="rBaseVideo">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Base stories</span>
+          <span class="rr-value" id="rBaseStories">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Subtotal base</span>
+          <span class="rr-value" id="rSubtotalBase">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Uplift total</span>
+          <span class="rr-value" id="rUpliftPct">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Fee management</span>
+          <span class="rr-value" id="rManagement">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Fee fijo</span>
+          <span class="rr-value" id="rFixedFee">—</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="rr-label"><strong>Total neto</strong></span>
+          <span class="rr-value" id="rTotalNet">—</span>
+        </div>
+        <div class="result-row" id="rVatRow">
+          <span class="rr-label">IVA (21%)</span>
+          <span class="rr-value" id="rVatAmount">—</span>
+        </div>
+        <div class="result-row highlight" id="rGrossRow">
+          <span class="rr-label"><strong>Total bruto</strong></span>
+          <span class="rr-value" id="rTotalGross">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Impr. brutas</span>
+          <span class="rr-value" id="rImpressionsGross">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Impr. efectivas</span>
+          <span class="rr-value" id="rImpressionsEff">—</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="rr-label"><strong>CPM efectivo (neto)</strong></span>
+          <span class="rr-value" id="rEffCPM">—</span>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCopyBreakdown">📋 Copiar desglose</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCopyLink">🔗 Copiar enlace</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnReset">🔄 Reset</button>
+      </div>
+    </div>
+
+    <!-- ═══ FOOTER ═══ -->
+    <div class="cpm-footer">
+      Influencer Pricing Calculator — <a href="#">TKOC</a> · Herramienta orientativa. Los precios finales dependen de negociación.
+    </div>
+
+  </div>
+
+  <!-- Sticky bar (mobile) -->
+  <div class="sticky-bar" id="stickyBar">
+    <button type="button" class="btn btn-primary" id="btnCalculate">🧮 Calcular</button>
+    <button type="button" class="btn btn-ghost" id="btnResetSticky" title="Reset">🔄</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ═══════════════════════════════════════════
+  //  BENCHMARK DATA (2025-2026)
+  // ═══════════════════════════════════════════
+  var CPM_RANGES = {
+    tiktok: {
+      micro: {
+        video: { suggested: 5, good: [3, 5], avg: [5, 8], high: [8, 20] },
+        story: { suggested: 3, good: [2, 3], avg: [3, 5], high: [5, 10] }
+      },
+      macro: {
+        video: { suggested: 8, good: [5, 8], avg: [8, 14], high: [14, 30] },
+        story: { suggested: 5, good: [3, 5], avg: [5, 8], high: [8, 15] }
+      }
+    },
+    instagram: {
+      micro: {
+        video: { suggested: 8, good: [4, 8], avg: [8, 12], high: [12, 25] },
+        story: { suggested: 4.5, good: [3, 4.5], avg: [4.5, 8], high: [8, 15] }
+      },
+      macro: {
+        video: { suggested: 14, good: [5, 10], avg: [10, 18], high: [18, 35] },
+        story: { suggested: 8, good: [4, 7], avg: [7, 12], high: [12, 20] }
+      }
+    },
+    youtube: {
+      micro: {
+        video: { suggested: 15, good: [9, 15], avg: [15, 18], high: [18, 30] },
+        story: { suggested: 8, good: [5, 8], avg: [8, 12], high: [12, 20] }
+      },
+      macro: {
+        video: { suggested: 25, good: [10, 20], avg: [20, 28], high: [28, 45] },
+        story: { suggested: 14, good: [8, 12], avg: [12, 18], high: [18, 25] }
+      }
+    },
+    mix: {
+      micro: {
+        video: { suggested: 8, good: [5, 8], avg: [8, 10], high: [10, 20] },
+        story: { suggested: 4.5, good: [3, 4.5], avg: [4.5, 7], high: [7, 15] }
+      },
+      macro: {
+        video: { suggested: 14, good: [8, 12], avg: [12, 18], high: [18, 30] },
+        story: { suggested: 8, good: [5, 8], avg: [8, 12], high: [12, 20] }
+      }
+    }
+  };
+
+  var CPE_DATA = {
+    tiktok: {
+      micro: { engRate: { suggested: 6, good: [5, 7], avg: [3, 5], low: [1, 3] }, cpe: { suggested: 0.18, good: [0.05, 0.15], avg: [0.15, 0.30], high: [0.30, 1.00] } },
+      macro: { engRate: { suggested: 4, good: [3, 5], avg: [2, 3], low: [0.5, 2] }, cpe: { suggested: 0.12, good: [0.05, 0.10], avg: [0.10, 0.25], high: [0.25, 0.50] } }
+    },
+    instagram: {
+      micro: { engRate: { suggested: 3, good: [2, 4], avg: [1.5, 2], low: [0.5, 1.5] }, cpe: { suggested: 0.40, good: [0.15, 0.35], avg: [0.35, 0.75], high: [0.75, 2.00] } },
+      macro: { engRate: { suggested: 1.5, good: [1, 2], avg: [0.8, 1], low: [0.3, 0.8] }, cpe: { suggested: 0.25, good: [0.10, 0.25], avg: [0.25, 0.50], high: [0.50, 1.50] } }
+    },
+    youtube: {
+      micro: { engRate: { suggested: 3.5, good: [3, 5], avg: [2, 3], low: [0.5, 2] }, cpe: { suggested: 0.04, good: [0.02, 0.04], avg: [0.04, 0.08], high: [0.08, 0.20] } },
+      macro: { engRate: { suggested: 2, good: [1.5, 2.5], avg: [1, 1.5], low: [0.3, 1] }, cpe: { suggested: 0.04, good: [0.02, 0.04], avg: [0.04, 0.06], high: [0.06, 0.15] } }
+    },
+    mix: {
+      micro: { engRate: { suggested: 4, good: [3, 5], avg: [2, 3], low: [0.5, 2] }, cpe: { suggested: 0.25, good: [0.05, 0.20], avg: [0.20, 0.50], high: [0.50, 1.50] } },
+      macro: { engRate: { suggested: 2.5, good: [1.5, 3], avg: [1, 1.5], low: [0.3, 1] }, cpe: { suggested: 0.15, good: [0.05, 0.12], avg: [0.12, 0.30], high: [0.30, 0.80] } }
+    }
+  };
+
+  var CPA_DATA = {
+    tiktok: {
+      micro: { ctr: { suggested: 1.2, good: [1.0, 2.0], avg: [0.5, 1.0], low: [0.2, 0.5] }, convRate: { suggested: 1.5, good: [1.5, 3], avg: [1.0, 1.5], low: [0.3, 1.0] }, cpa: { suggested: 12, good: [5, 10], avg: [10, 20], high: [20, 50] } },
+      macro: { ctr: { suggested: 0.8, good: [0.8, 1.5], avg: [0.5, 0.8], low: [0.2, 0.5] }, convRate: { suggested: 1.2, good: [1.0, 2.5], avg: [0.5, 1.0], low: [0.2, 0.5] }, cpa: { suggested: 15, good: [5, 12], avg: [12, 25], high: [25, 60] } }
+    },
+    instagram: {
+      micro: { ctr: { suggested: 1.0, good: [0.8, 1.5], avg: [0.5, 0.8], low: [0.2, 0.5] }, convRate: { suggested: 1.5, good: [1.5, 2.5], avg: [1.0, 1.5], low: [0.3, 1.0] }, cpa: { suggested: 15, good: [5, 12], avg: [12, 25], high: [25, 60] } },
+      macro: { ctr: { suggested: 0.7, good: [0.5, 1.2], avg: [0.3, 0.5], low: [0.1, 0.3] }, convRate: { suggested: 1.2, good: [1.0, 2.0], avg: [0.5, 1.0], low: [0.2, 0.5] }, cpa: { suggested: 18, good: [8, 15], avg: [15, 30], high: [30, 70] } }
+    },
+    youtube: {
+      micro: { ctr: { suggested: 1.5, good: [1.2, 2.5], avg: [0.8, 1.2], low: [0.3, 0.8] }, convRate: { suggested: 1.8, good: [1.5, 3.0], avg: [1.0, 1.5], low: [0.3, 1.0] }, cpa: { suggested: 10, good: [5, 10], avg: [10, 18], high: [18, 40] } },
+      macro: { ctr: { suggested: 1.0, good: [0.8, 1.8], avg: [0.5, 0.8], low: [0.2, 0.5] }, convRate: { suggested: 1.5, good: [1.0, 2.5], avg: [0.5, 1.0], low: [0.2, 0.5] }, cpa: { suggested: 12, good: [5, 12], avg: [12, 22], high: [22, 50] } }
+    },
+    mix: {
+      micro: { ctr: { suggested: 1.2, good: [0.8, 2.0], avg: [0.5, 0.8], low: [0.2, 0.5] }, convRate: { suggested: 1.5, good: [1.0, 2.5], avg: [0.5, 1.0], low: [0.3, 0.5] }, cpa: { suggested: 12, good: [5, 12], avg: [12, 22], high: [22, 50] } },
+      macro: { ctr: { suggested: 0.8, good: [0.5, 1.5], avg: [0.3, 0.5], low: [0.1, 0.3] }, convRate: { suggested: 1.3, good: [1.0, 2.0], avg: [0.5, 1.0], low: [0.2, 0.5] }, cpa: { suggested: 15, good: [5, 13], avg: [13, 25], high: [25, 60] } }
+    }
+  };
+
+  var CAMPAIGN_PRESETS = {
+    cpm: {
+      custom: null,
+      awareness: { label: 'Awareness', videoPieces: 2, storySets: 3, rights: '0', exclusivity: '0', usageDuration: '0', urgency: '0' },
+      launch: { label: 'Lanzamiento', videoPieces: 3, storySets: 5, rights: '30', exclusivity: '15', usageDuration: '10', urgency: '15' },
+      ugc: { label: 'UGC / Ads', videoPieces: 3, storySets: 0, rights: '50', exclusivity: '25', usageDuration: '35', urgency: '0' },
+      'always-on': { label: 'Always-On', videoPieces: 4, storySets: 8, rights: '15', exclusivity: '0', usageDuration: '20', urgency: '0' }
+    },
+    cpe: {
+      custom: null,
+      engagement: { label: 'Engagement', posts: 3, rights: '0', exclusivity: '0', usageDuration: '0', urgency: '0' },
+      'brand-love': { label: 'Brand Love', posts: 5, rights: '15', exclusivity: '15', usageDuration: '10', urgency: '0' },
+      'ugc-social': { label: 'UGC Social', posts: 3, rights: '30', exclusivity: '0', usageDuration: '20', urgency: '0' }
+    },
+    cpa: {
+      custom: null,
+      performance: { label: 'Performance', posts: 2, rights: '15', exclusivity: '0', usageDuration: '10', urgency: '0' },
+      launch: { label: 'Lanzamiento', posts: 4, rights: '30', exclusivity: '15', usageDuration: '10', urgency: '15' },
+      affiliate: { label: 'Afiliación', posts: 6, rights: '0', exclusivity: '25', usageDuration: '35', urgency: '0' }
+    }
+  };
+
+  // ═══ DOM REFS ═══
+  var getEl = function(id) { return document.getElementById(id); };
+  var root = getEl('tkoc-cpm-root');
+
+  // CPM inputs
+  var videoPiecesEl = getEl('videoPieces');
+  var videoImpEl = getEl('videoImpressions');
+  var videoCPMEl = getEl('videoCPM');
+  var videoAdjEl = getEl('videoAdjust');
+  var storySetsEl = getEl('storySets');
+  var storyImpEl = getEl('storyImpressions');
+  var storyCPMEl = getEl('storyCPM');
+  var storyDiscEl = getEl('storyDiscount');
+
+  // CPE inputs
+  var cpeFollowersEl = getEl('cpeFollowers');
+  var cpeEngRateEl = getEl('cpeEngRate');
+  var cpePostsEl = getEl('cpePosts');
+  var cpeTargetCPEEl = getEl('cpeTargetCPE');
+
+  // CPA inputs
+  var cpaReachEl = getEl('cpaReach');
+  var cpaPostsEl = getEl('cpaPosts');
+  var cpaCTREl = getEl('cpaCTR');
+  var cpaConvRateEl = getEl('cpaConvRate');
+  var cpaTargetCPAEl = getEl('cpaTargetCPA');
+
+  // Shared inputs
+  var matchEl = getEl('matchAudience');
+  var matchValEl = getEl('matchAudienceVal');
+  var botEl = getEl('botPenalty');
+  var botValEl = getEl('botPenaltyVal');
+  var rightsSelEl = getEl('rightsSelect');
+  var rightsCustomEl = getEl('rightsCustom');
+  var rightsCustomFieldEl = getEl('rightsCustomField');
+  var exclSelEl = getEl('exclusivitySelect');
+  var exclCustomEl = getEl('exclusivityCustom');
+  var exclCustomFieldEl = getEl('exclusivityCustomField');
+  var usageDurEl = getEl('usageDuration');
+  var fixedFeeEl = getEl('fixedFee');
+  var mgmtFeeEl = getEl('managementFee');
+  var urgencyEl = getEl('urgencySelect');
+  var revisionsEl = getEl('revisionsSelect');
+  var roundingEl = getEl('roundingSelect');
+  var vatModeEl = getEl('vatMode');
+  var vatRateEl = getEl('vatRate');
+
+  // Result elements (fetched dynamically after buildResultRows)
+  var resultTotalEl = getEl('resultTotal');
+  var resultVatLabelEl = getEl('resultVatLabel');
+
+  // State
+  var currentMode = 'cpm';
+  var currentPlatform = 'tiktok';
+  var currentTier = 'micro';
+  var currentPreset = 'custom';
+
+  // ═══════════════════════════════════════════
+  //  UTILITIES
+  // ═══════════════════════════════════════════
+
+  /**
+   * Robust number parser for ES/EN formats:
+   * "50.000" → 50000  |  "50,5" → 50.5  |  "50,000" → 50000
+   * "50.5" → 50.5     |  "" → fallback   |  "abc" → fallback
+   */
+  function parseNum(val, fallback) {
+    if (fallback === undefined) fallback = 0;
+    if (val === null || val === undefined) return fallback;
+    var s = String(val).trim();
+    if (s === '') return fallback;
+
+    // Remove currency symbols, spaces, non-breaking spaces
+    s = s.replace(/[€$\s\u00A0]/g, '');
+
+    // Negative sign support
+    var negative = false;
+    if (s.charAt(0) === '-') {
+      negative = true;
+      s = s.substring(1);
+    }
+
+    var lastComma = s.lastIndexOf(',');
+    var lastDot = s.lastIndexOf('.');
+
+    if (lastComma > -1 && lastDot > -1) {
+      if (lastComma > lastDot) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else {
+        s = s.replace(/,/g, '');
+      }
+    } else if (lastComma > -1) {
+      var afterComma = s.substring(lastComma + 1);
+      if (afterComma.length === 3 && s.indexOf(',') === s.lastIndexOf(',')) {
+        s = s.replace(',', '');
+      } else {
+        s = s.replace(',', '.');
+      }
+    } else if (lastDot > -1) {
+      var dotCount = (s.match(/\./g) || []).length;
+      if (dotCount > 1) {
+        s = s.replace(/\./g, '');
+      }
+    }
+
+    var n = parseFloat(s);
+    if (isNaN(n)) return fallback;
+    return negative ? -n : n;
+  }
+
+  function formatEur(n) {
+    if (n === null || isNaN(n)) return '—';
+    return n.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' €';
+  }
+
+  function formatNum(n) {
+    if (n === null || isNaN(n)) return '—';
+    return n.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  }
+
+  function formatCPM(n) {
+    if (n === null || isNaN(n) || !isFinite(n)) return '—';
+    return n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  }
+
+  function roundTo(value, multiple) {
+    if (multiple <= 1) return value;
+    return Math.ceil(value / multiple) * multiple;
+  }
+
+  function showToast(msg) {
+    var t = getEl('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (t._toastTimer) clearTimeout(t._toastTimer);
+    t._toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2200);
+  }
+
+  // ═══════════════════════════════════════════
+  //  MODE SWITCHING
+  // ═══════════════════════════════════════════
+  var SUBTITLES = {
+    cpm: 'Calcula cuánto debe cobrar un influencer basado en CPM (coste por mil impresiones).',
+    cpe: 'Calcula cuánto debe cobrar un influencer basado en CPE (coste por engagement).',
+    cpa: 'Calcula cuánto debe cobrar un influencer basado en CPA (coste por conversión).'
+  };
+
+  function updateModeVisibility() {
+    var cards = root.querySelectorAll('[data-show-mode]');
+    for (var i = 0; i < cards.length; i++) {
+      var modes = cards[i].getAttribute('data-show-mode').split(' ');
+      cards[i].style.display = modes.indexOf(currentMode) >= 0 ? '' : 'none';
+    }
+  }
+
+  function updateHeader() {
+    getEl('headerSubtitle').textContent = SUBTITLES[currentMode] || '';
+  }
+
+  getEl('modeToggle').addEventListener('click', function(e) {
+    var btn = e.target.closest('.toggle-btn');
+    if (!btn || !btn.dataset.mode) return;
+    var allBtns = root.querySelectorAll('#modeToggle .toggle-btn');
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].classList.remove('active');
+      allBtns[i].setAttribute('aria-checked', 'false');
+    }
+    btn.classList.add('active');
+    btn.setAttribute('aria-checked', 'true');
+    currentMode = btn.dataset.mode;
+    updateModeVisibility();
+    updateHeader();
+    buildPresetChips();
+    buildResultRows();
+    updateSuggestions();
+    calculate();
+  });
+
+  // ═══════════════════════════════════════════
+  //  SUGGESTIONS & RECOMMENDATIONS
+  // ═══════════════════════════════════════════
+  function updateSuggestions() {
+    if (currentMode === 'cpm') {
+      var d = CPM_RANGES[currentPlatform][currentTier];
+      getEl('videoCPMSuggestion').textContent = 'Sugerido: ' + d.video.suggested + ' €';
+      getEl('storyCPMSuggestion').textContent = 'Sugerido: ' + d.story.suggested + ' €';
+      if (!videoCPMEl.value.trim()) videoCPMEl.value = d.video.suggested;
+      if (!storyCPMEl.value.trim()) storyCPMEl.value = d.story.suggested;
+    } else if (currentMode === 'cpe') {
+      var ce = CPE_DATA[currentPlatform][currentTier];
+      getEl('cpeEngRateSug').textContent = 'Sugerido: ' + ce.engRate.suggested + '%';
+      getEl('cpeCPESug').textContent = 'Sugerido: ' + ce.cpe.suggested + ' €';
+      if (!cpeEngRateEl.value.trim()) cpeEngRateEl.value = ce.engRate.suggested;
+      if (!cpeTargetCPEEl.value.trim()) cpeTargetCPEEl.value = ce.cpe.suggested;
+    } else if (currentMode === 'cpa') {
+      var ca = CPA_DATA[currentPlatform][currentTier];
+      getEl('cpaCTRSug').textContent = 'Sugerido: ' + ca.ctr.suggested + '%';
+      getEl('cpaConvSug').textContent = 'Sugerido: ' + ca.convRate.suggested + '%';
+      getEl('cpaCPASug').textContent = 'Sugerido: ' + ca.cpa.suggested + ' €';
+      if (!cpaCTREl.value.trim()) cpaCTREl.value = ca.ctr.suggested;
+      if (!cpaConvRateEl.value.trim()) cpaConvRateEl.value = ca.convRate.suggested;
+      if (!cpaTargetCPAEl.value.trim()) cpaTargetCPAEl.value = ca.cpa.suggested;
+    }
+  }
+
+  function renderRecBadge(containerId, value, ranges) {
+    var el = getEl(containerId);
+    if (!el) return;
+    if (value <= 0 || isNaN(value)) { el.innerHTML = ''; return; }
+    var level, label, cssClass;
+    if (value <= ranges.good[1]) {
+      label = '✓ Buen precio'; cssClass = 'rec-good';
+    } else if (value <= ranges.avg[1]) {
+      label = '~ Media mercado'; cssClass = 'rec-avg';
+    } else {
+      label = '⚠ Por encima'; cssClass = 'rec-high';
+    }
+    el.innerHTML = '<span class="rec-badge ' + cssClass + '">' + label + '</span>';
+  }
+
+  function renderEngRateBadge(containerId, value, ranges) {
+    var el = getEl(containerId);
+    if (!el) return;
+    if (value <= 0 || isNaN(value)) { el.innerHTML = ''; return; }
+    if (value >= ranges.good[0]) {
+      el.innerHTML = '<span class="rec-badge rec-good">✓ Alta engagement</span>';
+    } else if (value >= ranges.avg[0]) {
+      el.innerHTML = '<span class="rec-badge rec-avg">~ Engagement media</span>';
+    } else {
+      el.innerHTML = '<span class="rec-badge rec-high">⚠ Engagement baja</span>';
+    }
+  }
+
+  function renderHigherBetterBadge(containerId, value, ranges) {
+    var el = getEl(containerId);
+    if (!el) return;
+    if (value <= 0 || isNaN(value)) { el.innerHTML = ''; return; }
+    if (value >= ranges.good[0]) {
+      el.innerHTML = '<span class="rec-badge rec-good">✓ Bueno</span>';
+    } else if (value >= ranges.avg[0]) {
+      el.innerHTML = '<span class="rec-badge rec-avg">~ Media</span>';
+    } else {
+      el.innerHTML = '<span class="rec-badge rec-high">⚠ Bajo</span>';
+    }
+  }
+
+  function updateRecommendations() {
+    if (currentMode === 'cpm') {
+      var d = CPM_RANGES[currentPlatform][currentTier];
+      renderRecBadge('videoCPMRec', parseNum(videoCPMEl.value, 0), d.video);
+      renderRecBadge('storyCPMRec', parseNum(storyCPMEl.value, 0), d.story);
+    } else if (currentMode === 'cpe') {
+      var ce = CPE_DATA[currentPlatform][currentTier];
+      renderEngRateBadge('cpeEngRateRec', parseNum(cpeEngRateEl.value, 0), ce.engRate);
+      renderRecBadge('cpeCPERec', parseNum(cpeTargetCPEEl.value, 0), ce.cpe);
+    } else if (currentMode === 'cpa') {
+      var ca = CPA_DATA[currentPlatform][currentTier];
+      renderHigherBetterBadge('cpaCTRRec', parseNum(cpaCTREl.value, 0), ca.ctr);
+      renderHigherBetterBadge('cpaConvRec', parseNum(cpaConvRateEl.value, 0), ca.convRate);
+      renderRecBadge('cpaCPARec', parseNum(cpaTargetCPAEl.value, 0), ca.cpa);
+    }
+  }
+
+  // Suggestion chip click handlers
+  function bindSuggestionClick(elId, inputEl, dataFn) {
+    var el = getEl(elId);
+    if (!el) return;
+    function apply() { inputEl.value = dataFn(); calculate(); }
+    el.addEventListener('click', apply);
+    el.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(); } });
+  }
+  bindSuggestionClick('videoCPMSuggestion', videoCPMEl, function() { return CPM_RANGES[currentPlatform][currentTier].video.suggested; });
+  bindSuggestionClick('storyCPMSuggestion', storyCPMEl, function() { return CPM_RANGES[currentPlatform][currentTier].story.suggested; });
+  bindSuggestionClick('cpeEngRateSug', cpeEngRateEl, function() { return CPE_DATA[currentPlatform][currentTier].engRate.suggested; });
+  bindSuggestionClick('cpeCPESug', cpeTargetCPEEl, function() { return CPE_DATA[currentPlatform][currentTier].cpe.suggested; });
+  bindSuggestionClick('cpaCTRSug', cpaCTREl, function() { return CPA_DATA[currentPlatform][currentTier].ctr.suggested; });
+  bindSuggestionClick('cpaConvSug', cpaConvRateEl, function() { return CPA_DATA[currentPlatform][currentTier].convRate.suggested; });
+  bindSuggestionClick('cpaCPASug', cpaTargetCPAEl, function() { return CPA_DATA[currentPlatform][currentTier].cpa.suggested; });
+
+  // ═══════════════════════════════════════════
+  //  PLATFORM & TIER LOGIC
+  // ═══════════════════════════════════════════
+  getEl('platformGrid').addEventListener('click', function(e) {
+    var btn = e.target.closest('.platform-btn');
+    if (!btn) return;
+    var allBtns = root.querySelectorAll('.platform-btn');
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].classList.remove('active');
+      allBtns[i].setAttribute('aria-checked', 'false');
+    }
+    btn.classList.add('active');
+    btn.setAttribute('aria-checked', 'true');
+    currentPlatform = btn.dataset.platform;
+    // Clear mode-specific values to re-suggest
+    if (currentMode === 'cpm') { videoCPMEl.value = ''; storyCPMEl.value = ''; }
+    else if (currentMode === 'cpe') { cpeEngRateEl.value = ''; cpeTargetCPEEl.value = ''; }
+    else { cpaCTREl.value = ''; cpaConvRateEl.value = ''; cpaTargetCPAEl.value = ''; }
+    updateSuggestions();
+    calculate();
+  });
+
+  getEl('tierToggle').addEventListener('click', function(e) {
+    var btn = e.target.closest('.toggle-btn');
+    if (!btn || !btn.dataset.tier) return;
+    var allBtns = root.querySelectorAll('#tierToggle .toggle-btn');
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].classList.remove('active');
+      allBtns[i].setAttribute('aria-checked', 'false');
+    }
+    btn.classList.add('active');
+    btn.setAttribute('aria-checked', 'true');
+    currentTier = btn.dataset.tier;
+    botEl.value = currentTier === 'micro' ? 10 : 18;
+    botValEl.textContent = botEl.value + '%';
+    if (currentMode === 'cpm') { videoCPMEl.value = ''; storyCPMEl.value = ''; }
+    else if (currentMode === 'cpe') { cpeEngRateEl.value = ''; cpeTargetCPEEl.value = ''; }
+    else { cpaCTREl.value = ''; cpaConvRateEl.value = ''; cpaTargetCPAEl.value = ''; }
+    updateSuggestions();
+    calculate();
+  });
+
+  // ═══════════════════════════════════════════
+  //  CAMPAIGN PRESETS
+  // ═══════════════════════════════════════════
+  function buildPresetChips() {
+    var presets = CAMPAIGN_PRESETS[currentMode];
+    var html = '<button type="button" class="preset-chip active" data-preset="custom">Personalizado</button>';
+    for (var key in presets) {
+      if (key === 'custom') continue;
+      html += '<button type="button" class="preset-chip" data-preset="' + key + '">' + presets[key].label + '</button>';
+    }
+    getEl('presetRow').innerHTML = html;
+    currentPreset = 'custom';
+  }
+
+  getEl('presetRow').addEventListener('click', function(e) {
+    var chip = e.target.closest('.preset-chip');
+    if (!chip) return;
+    var chips = root.querySelectorAll('.preset-chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+    chip.classList.add('active');
+    currentPreset = chip.dataset.preset;
+
+    var preset = CAMPAIGN_PRESETS[currentMode][currentPreset];
+    if (!preset) return;
+
+    // Apply shared advanced settings
+    rightsSelEl.value = preset.rights || '0';
+    exclSelEl.value = preset.exclusivity || '0';
+    usageDurEl.value = preset.usageDuration || '0';
+    urgencyEl.value = preset.urgency || '0';
+    rightsCustomFieldEl.style.display = 'none';
+    exclCustomFieldEl.style.display = 'none';
+
+    // Apply mode-specific inputs
+    if (currentMode === 'cpm') {
+      if (preset.videoPieces !== undefined) videoPiecesEl.value = preset.videoPieces;
+      if (preset.storySets !== undefined) storySetsEl.value = preset.storySets;
+    } else if (currentMode === 'cpe') {
+      if (preset.posts !== undefined) cpePostsEl.value = preset.posts;
+    } else if (currentMode === 'cpa') {
+      if (preset.posts !== undefined) cpaPostsEl.value = preset.posts;
+    }
+
+    calculate();
+  });
+
+  // ═══════════════════════════════════════════
+  //  ACCORDION
+  // ═══════════════════════════════════════════
+  getEl('advancedTrigger').addEventListener('click', function() {
+    var trigger = getEl('advancedTrigger');
+    var body = getEl('advancedBody');
+    var isOpen = trigger.classList.toggle('open');
+    body.classList.toggle('open', isOpen);
+    trigger.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // ═══════════════════════════════════════════
+  //  CUSTOM FIELDS TOGGLE
+  // ═══════════════════════════════════════════
+  rightsSelEl.addEventListener('change', function() {
+    rightsCustomFieldEl.style.display = rightsSelEl.value === 'custom' ? '' : 'none';
+    calculate();
+  });
+
+  exclSelEl.addEventListener('change', function() {
+    exclCustomFieldEl.style.display = exclSelEl.value === 'custom' ? '' : 'none';
+    calculate();
+  });
+
+  // ═══════════════════════════════════════════
+  //  RANGE SLIDERS
+  // ═══════════════════════════════════════════
+  matchEl.addEventListener('input', function() {
+    matchValEl.textContent = matchEl.value + '%';
+    calculate();
+  });
+
+  botEl.addEventListener('input', function() {
+    botValEl.textContent = botEl.value + '%';
+    calculate();
+  });
+
+  // ═══════════════════════════════════════════
+  //  BUILD RESULT ROWS (per mode)
+  // ═══════════════════════════════════════════
+  function buildResultRows() {
+    var rows = '';
+    if (currentMode === 'cpm') {
+      rows = '<div class="result-row"><span class="rr-label">Base vídeo</span><span class="rr-value" id="rBaseVideo">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Base stories</span><span class="rr-value" id="rBaseStories">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Subtotal base</span><span class="rr-value" id="rSubtotalBase">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Uplift total</span><span class="rr-value" id="rUpliftPct">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Fee management</span><span class="rr-value" id="rManagement">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Fee fijo</span><span class="rr-value" id="rFixedFee">—</span></div>' +
+        '<div class="result-row highlight"><span class="rr-label"><strong>Total neto</strong></span><span class="rr-value" id="rTotalNet">—</span></div>' +
+        '<div class="result-row" id="rVatRow"><span class="rr-label">IVA (21%)</span><span class="rr-value" id="rVatAmount">—</span></div>' +
+        '<div class="result-row highlight" id="rGrossRow"><span class="rr-label"><strong>Total bruto</strong></span><span class="rr-value" id="rTotalGross">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Impr. brutas</span><span class="rr-value" id="rImpGross">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Impr. efectivas</span><span class="rr-value" id="rImpEff">—</span></div>' +
+        '<div class="result-row highlight"><span class="rr-label"><strong>CPM efectivo (neto)</strong></span><span class="rr-value" id="rEffMetric">—</span></div>';
+    } else if (currentMode === 'cpe') {
+      rows = '<div class="result-row"><span class="rr-label">Engagements / publicación</span><span class="rr-value" id="rEngPerPost">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Engagements totales</span><span class="rr-value" id="rEngTotal">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Base engagement</span><span class="rr-value" id="rSubtotalBase">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Uplift total</span><span class="rr-value" id="rUpliftPct">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Fee management</span><span class="rr-value" id="rManagement">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Fee fijo</span><span class="rr-value" id="rFixedFee">—</span></div>' +
+        '<div class="result-row highlight"><span class="rr-label"><strong>Total neto</strong></span><span class="rr-value" id="rTotalNet">—</span></div>' +
+        '<div class="result-row" id="rVatRow"><span class="rr-label">IVA (21%)</span><span class="rr-value" id="rVatAmount">—</span></div>' +
+        '<div class="result-row highlight" id="rGrossRow"><span class="rr-label"><strong>Total bruto</strong></span><span class="rr-value" id="rTotalGross">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Eng. efectivos</span><span class="rr-value" id="rImpEff">—</span></div>' +
+        '<div class="result-row highlight"><span class="rr-label"><strong>CPE efectivo (neto)</strong></span><span class="rr-value" id="rEffMetric">—</span></div>';
+    } else {
+      rows = '<div class="result-row"><span class="rr-label">Alcance total</span><span class="rr-value" id="rTotalReach">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Clicks esperados</span><span class="rr-value" id="rClicks">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Conversiones esperadas</span><span class="rr-value" id="rConversions">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Base conversiones</span><span class="rr-value" id="rSubtotalBase">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Uplift total</span><span class="rr-value" id="rUpliftPct">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Fee management</span><span class="rr-value" id="rManagement">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Fee fijo</span><span class="rr-value" id="rFixedFee">—</span></div>' +
+        '<div class="result-row highlight"><span class="rr-label"><strong>Total neto</strong></span><span class="rr-value" id="rTotalNet">—</span></div>' +
+        '<div class="result-row" id="rVatRow"><span class="rr-label">IVA (21%)</span><span class="rr-value" id="rVatAmount">—</span></div>' +
+        '<div class="result-row highlight" id="rGrossRow"><span class="rr-label"><strong>Total bruto</strong></span><span class="rr-value" id="rTotalGross">—</span></div>' +
+        '<div class="result-row"><span class="rr-label">Conv. efectivas</span><span class="rr-value" id="rImpEff">—</span></div>' +
+        '<div class="result-row highlight"><span class="rr-label"><strong>CPA efectivo (neto)</strong></span><span class="rr-value" id="rEffMetric">—</span></div>';
+    }
+    getEl('resultRows').innerHTML = rows;
+  }
+
+  // ═══════════════════════════════════════════
+  //  SHARED PIPELINE
+  // ═══════════════════════════════════════════
+  function applySharedPipeline(basePrice) {
+    var rightsPct = rightsSelEl.value === 'custom' ? Math.max(0, parseNum(rightsCustomEl.value, 0)) : (parseFloat(rightsSelEl.value) || 0);
+    var exclPct = exclSelEl.value === 'custom' ? Math.max(0, parseNum(exclCustomEl.value, 0)) : (parseFloat(exclSelEl.value) || 0);
+    var usagePct = parseFloat(usageDurEl.value) || 0;
+    var urgencyPct = parseFloat(urgencyEl.value) || 0;
+    var revisionsPct = parseFloat(revisionsEl.value) || 0;
+    var fixedFee = Math.max(0, parseNum(fixedFeeEl.value, 0));
+    var mgmtPct = Math.max(0, parseNum(mgmtFeeEl.value, 0));
+    var roundMultiple = parseInt(roundingEl.value, 10) || 1;
+    var vatMode = vatModeEl.value;
+    var vatRate = Math.max(0, parseNum(vatRateEl.value, 21)) / 100;
+
+    var totalUpliftPct = rightsPct + exclPct + usagePct + urgencyPct + revisionsPct;
+    var upliftAmount = basePrice * (totalUpliftPct / 100);
+    var afterUplift = basePrice + upliftAmount;
+    var mgmtAmount = afterUplift * (mgmtPct / 100);
+    var afterMgmt = afterUplift + mgmtAmount;
+    var totalNetRaw = afterMgmt + fixedFee;
+    var totalNet = totalNetRaw > 0 ? roundTo(totalNetRaw, roundMultiple) : 0;
+    var vatAmount = totalNet * vatRate;
+    var totalGross = totalNet + vatAmount;
+
+    return {
+      totalUpliftPct: totalUpliftPct, upliftAmount: upliftAmount,
+      mgmtPct: mgmtPct, mgmtAmount: mgmtAmount, fixedFee: fixedFee,
+      totalNet: totalNet, totalGross: totalGross, vatAmount: vatAmount,
+      vatRate: vatRate, vatMode: vatMode
+    };
+  }
+
+  // ═══════════════════════════════════════════
+  //  CALCULATE (dispatcher)
+  // ═══════════════════════════════════════════
+  function calculate() {
+    if (currentMode === 'cpm') calculateCPM();
+    else if (currentMode === 'cpe') calculateCPE();
+    else calculateCPA();
+    updateRecommendations();
+  }
+
+  function updateResultUI(p, displayTotal) {
+    resultTotalEl.textContent = formatEur(displayTotal);
+    resultVatLabelEl.textContent = p.vatMode === 'gross' ? 'Bruto (IVA incluido)' : 'Neto (sin IVA)';
+    var el;
+    el = getEl('rSubtotalBase'); if (el) el.textContent = formatEur(p.subtotalBase);
+    el = getEl('rUpliftPct'); if (el) el.textContent = '+' + p.totalUpliftPct.toFixed(0) + '% → ' + formatEur(p.upliftAmount);
+    el = getEl('rManagement'); if (el) el.textContent = p.mgmtPct > 0 ? ('+' + p.mgmtPct + '% → ' + formatEur(p.mgmtAmount)) : '—';
+    el = getEl('rFixedFee'); if (el) el.textContent = p.fixedFee > 0 ? formatEur(p.fixedFee) : '—';
+    el = getEl('rTotalNet'); if (el) el.textContent = formatEur(p.totalNet);
+    el = getEl('rVatAmount'); if (el) el.textContent = formatEur(p.vatAmount);
+    el = getEl('rVatRow'); if (el) { var lbl = el.querySelector('.rr-label'); if (lbl) lbl.textContent = 'IVA (' + (p.vatRate * 100).toFixed(0) + '%)'; }
+    el = getEl('rTotalGross'); if (el) el.textContent = formatEur(p.totalGross);
+  }
+
+  function calculateCPM() {
+    var videoPieces = Math.max(0, Math.floor(parseNum(videoPiecesEl.value, 0)));
+    var videoImp = Math.max(0, parseNum(videoImpEl.value, 0));
+    var videoCPM = Math.max(0, parseNum(videoCPMEl.value, 0));
+    var videoAdj = parseNum(videoAdjEl.value, 0);
+    var storySets = Math.max(0, Math.floor(parseNum(storySetsEl.value, 0)));
+    var storyImp = Math.max(0, parseNum(storyImpEl.value, 0));
+    var storyCPMRaw = parseNum(storyCPMEl.value, -1);
+    var storyDiscount = Math.max(0, Math.min(100, parseNum(storyDiscEl.value, 30)));
+
+    var effVideoCPM = videoCPM * (1 + videoAdj / 100);
+    var effStoryCPM;
+    if (storyCPMRaw >= 0) { effStoryCPM = Math.max(0, storyCPMRaw); }
+    else { effStoryCPM = videoCPM > 0 ? videoCPM * (1 - storyDiscount / 100) : 0; }
+
+    var totalVideoImp = videoPieces * videoImp;
+    var totalStoryImp = storySets * storyImp;
+    var baseVideo = (totalVideoImp / 1000) * effVideoCPM;
+    var baseStories = (totalStoryImp / 1000) * effStoryCPM;
+    var subtotalBase = baseVideo + baseStories;
+
+    var p = applySharedPipeline(subtotalBase);
+    var matchPct = parseFloat(matchEl.value) / 100;
+    var botPct = parseFloat(botEl.value) / 100;
+    var totalImpGross = totalVideoImp + totalStoryImp;
+    var totalImpEffective = totalImpGross * matchPct * (1 - botPct);
+    var effCPM = totalImpEffective > 0 ? (p.totalNet / totalImpEffective) * 1000 : 0;
+
+    var displayTotal = p.vatMode === 'gross' ? p.totalGross : p.totalNet;
+    p.subtotalBase = subtotalBase;
+    updateResultUI(p, displayTotal);
+
+    var el;
+    el = getEl('rBaseVideo'); if (el) el.textContent = formatEur(baseVideo);
+    el = getEl('rBaseStories'); if (el) el.textContent = formatEur(baseStories);
+    el = getEl('rImpGross'); if (el) el.textContent = formatNum(totalImpGross);
+    el = getEl('rImpEff'); if (el) el.textContent = formatNum(Math.round(totalImpEffective));
+    el = getEl('rEffMetric'); if (el) el.textContent = formatCPM(effCPM);
+
+    root._lastCalc = {
+      mode: 'cpm', displayTotal: displayTotal, totalNet: p.totalNet, totalGross: p.totalGross,
+      vatAmount: p.vatAmount, vatRate: p.vatRate, vatMode: p.vatMode,
+      baseVideo: baseVideo, baseStories: baseStories, subtotalBase: subtotalBase,
+      totalUpliftPct: p.totalUpliftPct, upliftAmount: p.upliftAmount,
+      mgmtPct: p.mgmtPct, mgmtAmount: p.mgmtAmount, fixedFee: p.fixedFee,
+      totalImpGross: totalImpGross, totalImpEffective: Math.round(totalImpEffective),
+      effCPM: effCPM, platform: currentPlatform, tier: currentTier
+    };
+  }
+
+  function calculateCPE() {
+    var followers = Math.max(0, parseNum(cpeFollowersEl.value, 0));
+    var engRate = Math.max(0, parseNum(cpeEngRateEl.value, 0)) / 100;
+    var posts = Math.max(1, Math.floor(parseNum(cpePostsEl.value, 1)));
+    var targetCPE = Math.max(0, parseNum(cpeTargetCPEEl.value, 0));
+
+    var engPerPost = Math.round(followers * engRate);
+    var totalEng = engPerPost * posts;
+    var subtotalBase = totalEng * targetCPE;
+
+    var p = applySharedPipeline(subtotalBase);
+    var matchPct = parseFloat(matchEl.value) / 100;
+    var botPct = parseFloat(botEl.value) / 100;
+    var effectiveEng = Math.round(totalEng * matchPct * (1 - botPct));
+    var effCPE = effectiveEng > 0 ? p.totalNet / effectiveEng : 0;
+
+    var displayTotal = p.vatMode === 'gross' ? p.totalGross : p.totalNet;
+    p.subtotalBase = subtotalBase;
+    updateResultUI(p, displayTotal);
+
+    var el;
+    el = getEl('rEngPerPost'); if (el) el.textContent = formatNum(engPerPost);
+    el = getEl('rEngTotal'); if (el) el.textContent = formatNum(totalEng);
+    el = getEl('rImpEff'); if (el) el.textContent = formatNum(effectiveEng);
+    el = getEl('rEffMetric'); if (el) el.textContent = formatCPM(effCPE);
+
+    root._lastCalc = {
+      mode: 'cpe', displayTotal: displayTotal, totalNet: p.totalNet, totalGross: p.totalGross,
+      vatAmount: p.vatAmount, vatRate: p.vatRate, vatMode: p.vatMode,
+      engPerPost: engPerPost, totalEng: totalEng, subtotalBase: subtotalBase,
+      totalUpliftPct: p.totalUpliftPct, upliftAmount: p.upliftAmount,
+      mgmtPct: p.mgmtPct, mgmtAmount: p.mgmtAmount, fixedFee: p.fixedFee,
+      effectiveEng: effectiveEng, effCPE: effCPE,
+      platform: currentPlatform, tier: currentTier
+    };
+  }
+
+  function calculateCPA() {
+    var reach = Math.max(0, parseNum(cpaReachEl.value, 0));
+    var posts = Math.max(1, Math.floor(parseNum(cpaPostsEl.value, 1)));
+    var ctr = Math.max(0, parseNum(cpaCTREl.value, 0)) / 100;
+    var convRate = Math.max(0, parseNum(cpaConvRateEl.value, 0)) / 100;
+    var targetCPA = Math.max(0, parseNum(cpaTargetCPAEl.value, 0));
+
+    var totalReach = reach * posts;
+    var clicks = Math.round(totalReach * ctr);
+    var conversions = Math.round(clicks * convRate);
+    var subtotalBase = conversions * targetCPA;
+
+    var p = applySharedPipeline(subtotalBase);
+    var matchPct = parseFloat(matchEl.value) / 100;
+    var botPct = parseFloat(botEl.value) / 100;
+    var effectiveConv = Math.round(conversions * matchPct * (1 - botPct));
+    var effCPA = effectiveConv > 0 ? p.totalNet / effectiveConv : 0;
+
+    var displayTotal = p.vatMode === 'gross' ? p.totalGross : p.totalNet;
+    p.subtotalBase = subtotalBase;
+    updateResultUI(p, displayTotal);
+
+    var el;
+    el = getEl('rTotalReach'); if (el) el.textContent = formatNum(totalReach);
+    el = getEl('rClicks'); if (el) el.textContent = formatNum(clicks);
+    el = getEl('rConversions'); if (el) el.textContent = formatNum(conversions);
+    el = getEl('rImpEff'); if (el) el.textContent = formatNum(effectiveConv);
+    el = getEl('rEffMetric'); if (el) el.textContent = effCPA > 0 ? formatCPM(effCPA) : '—';
+
+    root._lastCalc = {
+      mode: 'cpa', displayTotal: displayTotal, totalNet: p.totalNet, totalGross: p.totalGross,
+      vatAmount: p.vatAmount, vatRate: p.vatRate, vatMode: p.vatMode,
+      totalReach: totalReach, clicks: clicks, conversions: conversions, subtotalBase: subtotalBase,
+      totalUpliftPct: p.totalUpliftPct, upliftAmount: p.upliftAmount,
+      mgmtPct: p.mgmtPct, mgmtAmount: p.mgmtAmount, fixedFee: p.fixedFee,
+      effectiveConv: effectiveConv, effCPA: effCPA,
+      platform: currentPlatform, tier: currentTier
+    };
+  }
+
+  // ═══════════════════════════════════════════
+  //  AUTO-CALC ON ANY INPUT CHANGE
+  // ═══════════════════════════════════════════
+  var allInputs = root.querySelectorAll('input[type="text"], input[type="number"], select');
+  for (var i = 0; i < allInputs.length; i++) {
+    allInputs[i].addEventListener('input', calculate);
+    allInputs[i].addEventListener('change', calculate);
+  }
+
+  function onCalcClick() {
+    calculate();
+    getEl('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  getEl('btnCalculate').addEventListener('click', onCalcClick);
+  getEl('btnCalculateDesktop').addEventListener('click', onCalcClick);
+
+  // ═══════════════════════════════════════════
+  //  COPY BREAKDOWN
+  // ═══════════════════════════════════════════
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Desglose copiado'); }
+    catch (e) { showToast('No se pudo copiar'); }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { showToast('Desglose copiado'); }, function() { fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  }
+
+  getEl('btnCopyBreakdown').addEventListener('click', function() {
+    var c = root._lastCalc;
+    if (!c) return;
+    var modeLabel = c.mode === 'cpm' ? '💰 PRICING CPM' : c.mode === 'cpe' ? '❤️ PRICING CPE' : '🎯 PRICING CPA';
+    var parts = [modeLabel + ' — DESGLOSE', '━━━━━━━━━━━━━━━━━━━━━', 'Plataforma: ' + c.platform.toUpperCase() + ' | Tier: ' + c.tier, ''];
+
+    if (c.mode === 'cpm') {
+      parts.push('Base vídeo: ' + formatEur(c.baseVideo));
+      parts.push('Base stories: ' + formatEur(c.baseStories));
+      parts.push('Subtotal base: ' + formatEur(c.subtotalBase));
+    } else if (c.mode === 'cpe') {
+      parts.push('Eng./publicación: ' + formatNum(c.engPerPost));
+      parts.push('Eng. totales: ' + formatNum(c.totalEng));
+      parts.push('Base engagement: ' + formatEur(c.subtotalBase));
+    } else {
+      parts.push('Alcance total: ' + formatNum(c.totalReach));
+      parts.push('Clicks esperados: ' + formatNum(c.clicks));
+      parts.push('Conversiones: ' + formatNum(c.conversions));
+      parts.push('Base conversiones: ' + formatEur(c.subtotalBase));
+    }
+
+    parts.push('Uplift total: +' + c.totalUpliftPct.toFixed(0) + '% → ' + formatEur(c.upliftAmount));
+    if (c.mgmtPct > 0) parts.push('Fee management: +' + c.mgmtPct + '% → ' + formatEur(c.mgmtAmount));
+    if (c.fixedFee > 0) parts.push('Fee fijo: ' + formatEur(c.fixedFee));
+    parts.push('━━━━━━━━━━━━━━━━━━━━━');
+    parts.push('TOTAL NETO: ' + formatEur(c.totalNet));
+    parts.push('IVA (' + (c.vatRate * 100).toFixed(0) + '%): ' + formatEur(c.vatAmount));
+    parts.push('TOTAL BRUTO: ' + formatEur(c.totalGross));
+    parts.push('');
+
+    if (c.mode === 'cpm') {
+      parts.push('Impresiones brutas: ' + formatNum(c.totalImpGross));
+      parts.push('Impresiones efectivas: ' + formatNum(c.totalImpEffective));
+      parts.push('CPM efectivo (neto): ' + formatCPM(c.effCPM));
+    } else if (c.mode === 'cpe') {
+      parts.push('Eng. efectivos: ' + formatNum(c.effectiveEng));
+      parts.push('CPE efectivo (neto): ' + formatCPM(c.effCPE));
+    } else {
+      parts.push('Conv. efectivas: ' + formatNum(c.effectiveConv));
+      parts.push('CPA efectivo (neto): ' + formatCPM(c.effCPA));
+    }
+    parts.push('');
+    parts.push('— Generado con TKOC Influencer Pricing Calculator');
+
+    copyText(parts.join('\n'));
+  });
+
+  // ═══════════════════════════════════════════
+  //  COPY LINK (SERIALIZE STATE)
+  // ═══════════════════════════════════════════
+  function serializeState() {
+    var params = new URLSearchParams();
+    params.set('m', currentMode);
+    params.set('p', currentPlatform);
+    params.set('t', currentTier);
+    // Shared advanced
+    params.set('ma', matchEl.value);
+    params.set('bp', botEl.value);
+    params.set('rs', rightsSelEl.value);
+    if (rightsSelEl.value === 'custom') params.set('rc', rightsCustomEl.value);
+    params.set('es', exclSelEl.value);
+    if (exclSelEl.value === 'custom') params.set('ec', exclCustomEl.value);
+    params.set('ud', usageDurEl.value);
+    params.set('ff', fixedFeeEl.value);
+    params.set('mf', mgmtFeeEl.value);
+    params.set('ug', urgencyEl.value);
+    params.set('rv', revisionsEl.value);
+    params.set('ro', roundingEl.value);
+    params.set('vm', vatModeEl.value);
+    params.set('vr', vatRateEl.value);
+    // Mode-specific
+    if (currentMode === 'cpm') {
+      params.set('vp', videoPiecesEl.value); params.set('vi', videoImpEl.value);
+      params.set('vc', videoCPMEl.value); params.set('va', videoAdjEl.value);
+      params.set('ss', storySetsEl.value); params.set('si', storyImpEl.value);
+      params.set('sc', storyCPMEl.value); params.set('sd', storyDiscEl.value);
+    } else if (currentMode === 'cpe') {
+      params.set('cf', cpeFollowersEl.value); params.set('ce', cpeEngRateEl.value);
+      params.set('cn', cpePostsEl.value); params.set('ct', cpeTargetCPEEl.value);
+    } else {
+      params.set('cr', cpaReachEl.value); params.set('cp', cpaPostsEl.value);
+      params.set('cc', cpaCTREl.value); params.set('cv', cpaConvRateEl.value);
+      params.set('ca', cpaTargetCPAEl.value);
+    }
+    return params.toString();
+  }
+
+  function deserializeState() {
+    var search = window.location.search;
+    if (!search || search.length < 2) return false;
+    var params = new URLSearchParams(search);
+    if (!params.has('p') && !params.has('m')) return false;
+
+    // Mode first
+    if (params.has('m')) {
+      currentMode = params.get('m');
+      var modeBtns = root.querySelectorAll('#modeToggle .toggle-btn');
+      for (var m = 0; m < modeBtns.length; m++) {
+        var isM = modeBtns[m].dataset.mode === currentMode;
+        modeBtns[m].classList.toggle('active', isM);
+        modeBtns[m].setAttribute('aria-checked', String(isM));
+      }
+      updateModeVisibility();
+      updateHeader();
+      buildPresetChips();
+      buildResultRows();
+    }
+
+    if (params.has('p')) {
+      currentPlatform = params.get('p');
+      var platformBtns = root.querySelectorAll('.platform-btn');
+      for (var i = 0; i < platformBtns.length; i++) {
+        var isA = platformBtns[i].dataset.platform === currentPlatform;
+        platformBtns[i].classList.toggle('active', isA);
+        platformBtns[i].setAttribute('aria-checked', String(isA));
+      }
+    }
+    if (params.has('t')) {
+      currentTier = params.get('t');
+      var tierBtns = root.querySelectorAll('#tierToggle .toggle-btn');
+      for (var j = 0; j < tierBtns.length; j++) {
+        var active = tierBtns[j].dataset.tier === currentTier;
+        tierBtns[j].classList.toggle('active', active);
+        tierBtns[j].setAttribute('aria-checked', String(active));
+      }
+    }
+    // Shared advanced
+    if (params.has('ma')) { matchEl.value = params.get('ma'); matchValEl.textContent = matchEl.value + '%'; }
+    if (params.has('bp')) { botEl.value = params.get('bp'); botValEl.textContent = botEl.value + '%'; }
+    if (params.has('rs')) { rightsSelEl.value = params.get('rs'); if (params.get('rs') === 'custom') { rightsCustomFieldEl.style.display = ''; if (params.has('rc')) rightsCustomEl.value = params.get('rc'); } }
+    if (params.has('es')) { exclSelEl.value = params.get('es'); if (params.get('es') === 'custom') { exclCustomFieldEl.style.display = ''; if (params.has('ec')) exclCustomEl.value = params.get('ec'); } }
+    if (params.has('ud')) usageDurEl.value = params.get('ud');
+    if (params.has('ff')) fixedFeeEl.value = params.get('ff');
+    if (params.has('mf')) mgmtFeeEl.value = params.get('mf');
+    if (params.has('ug')) urgencyEl.value = params.get('ug');
+    if (params.has('rv')) revisionsEl.value = params.get('rv');
+    if (params.has('ro')) roundingEl.value = params.get('ro');
+    if (params.has('vm')) vatModeEl.value = params.get('vm');
+    if (params.has('vr')) vatRateEl.value = params.get('vr');
+    // Mode-specific
+    if (currentMode === 'cpm') {
+      if (params.has('vp')) videoPiecesEl.value = params.get('vp');
+      if (params.has('vi')) videoImpEl.value = params.get('vi');
+      if (params.has('vc')) videoCPMEl.value = params.get('vc');
+      if (params.has('va')) videoAdjEl.value = params.get('va');
+      if (params.has('ss')) storySetsEl.value = params.get('ss');
+      if (params.has('si')) storyImpEl.value = params.get('si');
+      if (params.has('sc')) storyCPMEl.value = params.get('sc');
+      if (params.has('sd')) storyDiscEl.value = params.get('sd');
+    } else if (currentMode === 'cpe') {
+      if (params.has('cf')) cpeFollowersEl.value = params.get('cf');
+      if (params.has('ce')) cpeEngRateEl.value = params.get('ce');
+      if (params.has('cn')) cpePostsEl.value = params.get('cn');
+      if (params.has('ct')) cpeTargetCPEEl.value = params.get('ct');
+    } else {
+      if (params.has('cr')) cpaReachEl.value = params.get('cr');
+      if (params.has('cp')) cpaPostsEl.value = params.get('cp');
+      if (params.has('cc')) cpaCTREl.value = params.get('cc');
+      if (params.has('cv')) cpaConvRateEl.value = params.get('cv');
+      if (params.has('ca')) cpaTargetCPAEl.value = params.get('ca');
+    }
+    return true;
+  }
+
+  getEl('btnCopyLink').addEventListener('click', function() {
+    var base = window.location.origin + window.location.pathname;
+    var url = base + '?' + serializeState();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function() { showToast('Enlace copiado'); }, function() { prompt('Copia este enlace:', url); });
+    } else { prompt('Copia este enlace:', url); }
+  });
+
+  // ═══════════════════════════════════════════
+  //  RESET
+  // ═══════════════════════════════════════════
+  function resetAll() {
+    currentPlatform = 'tiktok';
+    currentTier = 'micro';
+    currentPreset = 'custom';
+
+    var platformBtns = root.querySelectorAll('.platform-btn');
+    for (var i = 0; i < platformBtns.length; i++) {
+      var isT = platformBtns[i].dataset.platform === 'tiktok';
+      platformBtns[i].classList.toggle('active', isT);
+      platformBtns[i].setAttribute('aria-checked', String(isT));
+    }
+    var tierBtns = root.querySelectorAll('#tierToggle .toggle-btn');
+    for (var j = 0; j < tierBtns.length; j++) {
+      var isM = tierBtns[j].dataset.tier === 'micro';
+      tierBtns[j].classList.toggle('active', isM);
+      tierBtns[j].setAttribute('aria-checked', String(isM));
+    }
+
+    // CPM defaults
+    videoPiecesEl.value = '1'; videoImpEl.value = '50000';
+    videoCPMEl.value = ''; videoAdjEl.value = '0';
+    storySetsEl.value = '0'; storyImpEl.value = '15000';
+    storyCPMEl.value = ''; storyDiscEl.value = '30';
+    // CPE defaults
+    cpeFollowersEl.value = '50000'; cpeEngRateEl.value = '';
+    cpePostsEl.value = '1'; cpeTargetCPEEl.value = '';
+    // CPA defaults
+    cpaReachEl.value = '50000'; cpaPostsEl.value = '1';
+    cpaCTREl.value = ''; cpaConvRateEl.value = '';
+    cpaTargetCPAEl.value = '';
+    // Shared advanced
+    matchEl.value = 75; matchValEl.textContent = '75%';
+    botEl.value = 10; botValEl.textContent = '10%';
+    rightsSelEl.value = '30'; rightsCustomFieldEl.style.display = 'none'; rightsCustomEl.value = '30';
+    exclSelEl.value = '0'; exclCustomFieldEl.style.display = 'none'; exclCustomEl.value = '20';
+    usageDurEl.value = '10'; fixedFeeEl.value = '0'; mgmtFeeEl.value = '0';
+    urgencyEl.value = '0'; revisionsEl.value = '0'; roundingEl.value = '25';
+    vatModeEl.value = 'net'; vatRateEl.value = '21';
+
+    buildPresetChips();
+    updateSuggestions();
+    calculate();
+    showToast('Valores reseteados');
+  }
+
+  getEl('btnReset').addEventListener('click', resetAll);
+  getEl('btnResetSticky').addEventListener('click', resetAll);
+
+  // ═══════════════════════════════════════════
+  //  INIT
+  // ═══════════════════════════════════════════
+  buildPresetChips();
+  buildResultRows();
+  var hadParams = deserializeState();
+  updateSuggestions();
+  calculate();
+
+  if (hadParams) {
+    setTimeout(function() {
+      getEl('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  }
+
+})();
+</script>
+
+</body>
+</html>
