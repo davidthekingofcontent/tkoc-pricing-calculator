@@ -858,6 +858,75 @@ html, body {
   text-transform: uppercase;
 }
 
+/* ═══ ROLE SELECTOR ═══ */
+#tkoc-cpm-root .role-selector {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+#tkoc-cpm-root .role-btn {
+  flex: 1;
+  max-width: 240px;
+  padding: 16px 20px;
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+  line-height: 1.4;
+}
+#tkoc-cpm-root .role-btn .role-icon { display: block; font-size: 26px; margin-bottom: 4px; }
+#tkoc-cpm-root .role-btn .role-label { display: block; font-size: 15px; font-weight: 700; }
+#tkoc-cpm-root .role-btn .role-sub { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+#tkoc-cpm-root .role-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-purple);
+}
+#tkoc-cpm-root .role-btn.active .role-sub { color: rgba(255,255,255,0.8); }
+#tkoc-cpm-root .role-btn:not(.active):hover { border-color: var(--primary-light); background: var(--primary-bg); }
+@media (max-width: 400px) {
+  #tkoc-cpm-root .role-btn { padding: 12px 10px; }
+  #tkoc-cpm-root .role-btn .role-label { font-size: 13px; }
+}
+
+/* ═══ FIELD TOOLTIPS ═══ */
+#tkoc-cpm-root .label-row { display: flex; align-items: center; gap: 6px; }
+#tkoc-cpm-root .tooltip-trigger {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--bg-input); border: 1px solid var(--border);
+  font-size: 11px; color: var(--text-muted); cursor: pointer;
+  transition: all var(--transition); flex-shrink: 0;
+  position: relative; line-height: 1; font-style: normal;
+}
+#tkoc-cpm-root .tooltip-trigger:hover,
+#tkoc-cpm-root .tooltip-trigger.active { background: var(--primary-bg); border-color: var(--primary); color: var(--primary); }
+#tkoc-cpm-root .tooltip-bubble {
+  display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: 260px; padding: 12px 14px; background: var(--text-primary); color: #FFFFFF;
+  border-radius: var(--radius-xs); font-size: 12px; font-weight: 400;
+  line-height: 1.5; text-transform: none; letter-spacing: 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 100;
+  white-space: normal;
+}
+#tkoc-cpm-root .tooltip-bubble::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: var(--text-primary);
+}
+#tkoc-cpm-root .tooltip-trigger.active .tooltip-bubble { display: block; }
+@media (max-width: 640px) {
+  #tkoc-cpm-root .tooltip-bubble { width: 220px; left: 0; transform: none; }
+  #tkoc-cpm-root .tooltip-bubble::after { left: 9px; transform: none; }
+}
+
 </style>
 </head>
 <body>
@@ -899,6 +968,20 @@ html, body {
       <h1>Influencer <span>Pricing</span> Calculator</h1>
       <p id="headerSubtitle">Calcula cuánto debe cobrar un influencer basado en CPM (coste por mil impresiones).</p>
     </header>
+
+    <!-- ═══ ROLE SELECTOR ═══ -->
+    <div class="role-selector" id="roleSelector" role="radiogroup" aria-label="Tipo de usuario">
+      <button type="button" class="role-btn active" data-role="brand" role="radio" aria-checked="true">
+        <span class="role-icon">🏢</span>
+        <span class="role-label">Soy Marca</span>
+        <span class="role-sub">Quiero saber cuánto pagar</span>
+      </button>
+      <button type="button" class="role-btn" data-role="influencer" role="radio" aria-checked="false">
+        <span class="role-icon">🎤</span>
+        <span class="role-label">Soy Influencer</span>
+        <span class="role-sub">Quiero saber cuánto cobrar</span>
+      </button>
+    </div>
 
     <!-- ═══ MODE SELECTOR ═══ -->
     <div class="card" style="text-align:center;">
@@ -945,26 +1028,41 @@ html, body {
 
       <div class="row">
         <div class="field">
-          <label for="videoPieces">Nº de piezas</label>
+          <div class="label-row">
+            <label for="videoPieces" data-field-label="videoPieces">Nº de piezas</label>
+            <span class="tooltip-trigger" data-tooltip="videoPieces" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="videoPieces"></span></span>
+          </div>
           <input type="text" id="videoPieces" inputmode="numeric" value="1" placeholder="1" aria-label="Número de piezas de vídeo">
+          <div class="hint" data-field-hint="videoPieces"></div>
         </div>
         <div class="field">
-          <label for="videoImpressions">Impr. media / pieza</label>
+          <div class="label-row">
+            <label for="videoImpressions" data-field-label="videoImpressions">Impr. media / pieza</label>
+            <span class="tooltip-trigger" data-tooltip="videoImpressions" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="videoImpressions"></span></span>
+          </div>
           <input type="text" id="videoImpressions" inputmode="numeric" value="50000" placeholder="50.000" aria-label="Impresiones medias por pieza de vídeo">
+          <div class="hint" data-field-hint="videoImpressions"></div>
         </div>
       </div>
 
       <div class="row">
         <div class="field">
-          <label for="videoCPM">CPM objetivo (€)</label>
+          <div class="label-row">
+            <label for="videoCPM" data-field-label="videoCPM">CPM objetivo (€)</label>
+            <span class="tooltip-trigger" data-tooltip="videoCPM" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="videoCPM"></span></span>
+          </div>
           <input type="text" id="videoCPM" inputmode="decimal" value="" placeholder="—" aria-label="CPM objetivo para vídeo">
+          <div class="hint" data-field-hint="videoCPM"></div>
           <div class="cpm-suggestion" id="videoCPMSuggestion" role="button" tabindex="0" title="Click para aplicar este CPM sugerido">—</div>
           <div class="rec-container" id="videoCPMRec"></div>
         </div>
         <div class="field">
-          <label for="videoAdjust">Ajuste manual (%)</label>
+          <div class="label-row">
+            <label for="videoAdjust" data-field-label="videoAdjust">Ajuste manual (%)</label>
+            <span class="tooltip-trigger" data-tooltip="videoAdjust" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="videoAdjust"></span></span>
+          </div>
           <input type="text" id="videoAdjust" inputmode="decimal" value="0" placeholder="0" aria-label="Ajuste porcentual para vídeo">
-          <div class="hint">+/- sobre CPM base</div>
+          <div class="hint" data-field-hint="videoAdjust"></div>
         </div>
       </div>
     </div>
@@ -975,26 +1073,41 @@ html, body {
 
       <div class="row">
         <div class="field">
-          <label for="storySets">Nº de sets</label>
+          <div class="label-row">
+            <label for="storySets" data-field-label="storySets">Nº de sets</label>
+            <span class="tooltip-trigger" data-tooltip="storySets" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="storySets"></span></span>
+          </div>
           <input type="text" id="storySets" inputmode="numeric" value="0" placeholder="0" aria-label="Número de sets de stories">
+          <div class="hint" data-field-hint="storySets"></div>
         </div>
         <div class="field">
-          <label for="storyImpressions">Impr. media / set</label>
+          <div class="label-row">
+            <label for="storyImpressions" data-field-label="storyImpressions">Impr. media / set</label>
+            <span class="tooltip-trigger" data-tooltip="storyImpressions" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="storyImpressions"></span></span>
+          </div>
           <input type="text" id="storyImpressions" inputmode="numeric" value="15000" placeholder="15.000" aria-label="Impresiones medias por set de stories">
+          <div class="hint" data-field-hint="storyImpressions"></div>
         </div>
       </div>
 
       <div class="row">
         <div class="field">
-          <label for="storyCPM">CPM stories (€)</label>
+          <div class="label-row">
+            <label for="storyCPM" data-field-label="storyCPM">CPM stories (€)</label>
+            <span class="tooltip-trigger" data-tooltip="storyCPM" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="storyCPM"></span></span>
+          </div>
           <input type="text" id="storyCPM" inputmode="decimal" value="" placeholder="—" aria-label="CPM objetivo para stories">
+          <div class="hint" data-field-hint="storyCPM"></div>
           <div class="cpm-suggestion" id="storyCPMSuggestion" role="button" tabindex="0" title="Click para aplicar este CPM sugerido">—</div>
           <div class="rec-container" id="storyCPMRec"></div>
         </div>
         <div class="field">
-          <label for="storyDiscount">Dcto. stories vs vídeo (%)</label>
+          <div class="label-row">
+            <label for="storyDiscount" data-field-label="storyDiscount">Dcto. stories vs vídeo (%)</label>
+            <span class="tooltip-trigger" data-tooltip="storyDiscount" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="storyDiscount"></span></span>
+          </div>
           <input type="text" id="storyDiscount" inputmode="decimal" value="30" placeholder="30" aria-label="Descuento stories respecto a vídeo">
-          <div class="hint">Habitual: 25-40%</div>
+          <div class="hint" data-field-hint="storyDiscount"></div>
         </div>
       </div>
     </div>
@@ -1005,13 +1118,20 @@ html, body {
 
       <div class="row">
         <div class="field">
-          <label for="cpeFollowers">Seguidores del creador</label>
+          <div class="label-row">
+            <label for="cpeFollowers" data-field-label="cpeFollowers">Seguidores del creador</label>
+            <span class="tooltip-trigger" data-tooltip="cpeFollowers" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpeFollowers"></span></span>
+          </div>
           <input type="text" id="cpeFollowers" inputmode="numeric" value="50000" placeholder="50.000">
-          <div class="hint">Total de seguidores en la plataforma</div>
+          <div class="hint" data-field-hint="cpeFollowers"></div>
         </div>
         <div class="field">
-          <label for="cpeEngRate">Tasa de engagement (%)</label>
+          <div class="label-row">
+            <label for="cpeEngRate" data-field-label="cpeEngRate">Tasa de engagement (%)</label>
+            <span class="tooltip-trigger" data-tooltip="cpeEngRate" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpeEngRate"></span></span>
+          </div>
           <input type="text" id="cpeEngRate" inputmode="decimal" value="" placeholder="—">
+          <div class="hint" data-field-hint="cpeEngRate"></div>
           <div class="cpm-suggestion" id="cpeEngRateSug" role="button" tabindex="0">—</div>
           <div class="rec-container" id="cpeEngRateRec"></div>
         </div>
@@ -1019,12 +1139,20 @@ html, body {
 
       <div class="row">
         <div class="field">
-          <label for="cpePosts">Nº de publicaciones</label>
+          <div class="label-row">
+            <label for="cpePosts" data-field-label="cpePosts">Nº de publicaciones</label>
+            <span class="tooltip-trigger" data-tooltip="cpePosts" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpePosts"></span></span>
+          </div>
           <input type="text" id="cpePosts" inputmode="numeric" value="1" placeholder="1">
+          <div class="hint" data-field-hint="cpePosts"></div>
         </div>
         <div class="field">
-          <label for="cpeTargetCPE">CPE objetivo (€)</label>
+          <div class="label-row">
+            <label for="cpeTargetCPE" data-field-label="cpeTargetCPE">CPE objetivo (€)</label>
+            <span class="tooltip-trigger" data-tooltip="cpeTargetCPE" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpeTargetCPE"></span></span>
+          </div>
           <input type="text" id="cpeTargetCPE" inputmode="decimal" value="" placeholder="—">
+          <div class="hint" data-field-hint="cpeTargetCPE"></div>
           <div class="cpm-suggestion" id="cpeCPESug" role="button" tabindex="0">—</div>
           <div class="rec-container" id="cpeCPERec"></div>
         </div>
@@ -1037,34 +1165,53 @@ html, body {
 
       <div class="row">
         <div class="field">
-          <label for="cpaReach">Impresiones esperadas</label>
+          <div class="label-row">
+            <label for="cpaReach" data-field-label="cpaReach">Impresiones esperadas</label>
+            <span class="tooltip-trigger" data-tooltip="cpaReach" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpaReach"></span></span>
+          </div>
           <input type="text" id="cpaReach" inputmode="numeric" value="50000" placeholder="50.000">
-          <div class="hint">Impresiones totales esperadas del contenido</div>
+          <div class="hint" data-field-hint="cpaReach"></div>
         </div>
         <div class="field">
-          <label for="cpaPosts">Nº de publicaciones</label>
+          <div class="label-row">
+            <label for="cpaPosts" data-field-label="cpaPosts">Nº de publicaciones</label>
+            <span class="tooltip-trigger" data-tooltip="cpaPosts" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpaPosts"></span></span>
+          </div>
           <input type="text" id="cpaPosts" inputmode="numeric" value="1" placeholder="1">
+          <div class="hint" data-field-hint="cpaPosts"></div>
         </div>
       </div>
 
       <div class="row">
         <div class="field">
-          <label for="cpaCTR">CTR estimado (%)</label>
+          <div class="label-row">
+            <label for="cpaCTR" data-field-label="cpaCTR">CTR estimado (%)</label>
+            <span class="tooltip-trigger" data-tooltip="cpaCTR" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpaCTR"></span></span>
+          </div>
           <input type="text" id="cpaCTR" inputmode="decimal" value="" placeholder="—">
+          <div class="hint" data-field-hint="cpaCTR"></div>
           <div class="cpm-suggestion" id="cpaCTRSug" role="button" tabindex="0">—</div>
           <div class="rec-container" id="cpaCTRRec"></div>
         </div>
         <div class="field">
-          <label for="cpaConvRate">Tasa de conversión (%)</label>
+          <div class="label-row">
+            <label for="cpaConvRate" data-field-label="cpaConvRate">Tasa de conversión (%)</label>
+            <span class="tooltip-trigger" data-tooltip="cpaConvRate" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpaConvRate"></span></span>
+          </div>
           <input type="text" id="cpaConvRate" inputmode="decimal" value="" placeholder="—">
+          <div class="hint" data-field-hint="cpaConvRate"></div>
           <div class="cpm-suggestion" id="cpaConvSug" role="button" tabindex="0">—</div>
           <div class="rec-container" id="cpaConvRec"></div>
         </div>
       </div>
 
       <div class="field">
-        <label for="cpaTargetCPA">CPA objetivo (€ / conversión)</label>
+        <div class="label-row">
+          <label for="cpaTargetCPA" data-field-label="cpaTargetCPA">CPA objetivo (€ / conversión)</label>
+          <span class="tooltip-trigger" data-tooltip="cpaTargetCPA" tabindex="0">?<span class="tooltip-bubble" data-tooltip-content="cpaTargetCPA"></span></span>
+        </div>
         <input type="text" id="cpaTargetCPA" inputmode="decimal" value="" placeholder="—">
+        <div class="hint" data-field-hint="cpaTargetCPA"></div>
         <div class="cpm-suggestion" id="cpaCPASug" role="button" tabindex="0">—</div>
         <div class="rec-container" id="cpaCPARec"></div>
       </div>
@@ -1271,7 +1418,7 @@ html, body {
     <!-- ═══ RESULTS ═══ -->
     <div class="results-panel" id="resultsPanel">
       <div class="result-main">
-        <div class="result-label">Total recomendado</div>
+        <div class="result-label" id="resultMainLabel">Total recomendado</div>
         <div class="result-value" id="resultTotal">—</div>
         <div class="result-sub" id="resultVatLabel">Neto (sin IVA)</div>
       </div>
@@ -1461,6 +1608,176 @@ html, body {
     }
   };
 
+  // ═══════════════════════════════════════════
+  //  ROLE-AWARE COPY
+  // ═══════════════════════════════════════════
+  var ROLE_COPY = {
+    subtitle: {
+      brand: {
+        cpm: 'Calcula cuánto debes pagar a un influencer basado en CPM (coste por mil impresiones).',
+        cpe: 'Calcula cuánto debes pagar a un influencer basado en CPE (coste por engagement).',
+        cpa: 'Calcula cuánto debes pagar a un influencer basado en CPA (coste por conversión).'
+      },
+      influencer: {
+        cpm: 'Calcula cuánto debes cobrar por tu trabajo basado en CPM (coste por mil impresiones).',
+        cpe: 'Calcula cuánto debes cobrar por tu trabajo basado en CPE (coste por engagement).',
+        cpa: 'Calcula cuánto debes cobrar por tu trabajo basado en CPA (coste por conversión).'
+      }
+    },
+    resultLabel: { brand: 'Deberías pagar', influencer: 'Deberías cobrar' },
+    recBadge: {
+      brand: { good: '✓ Buen precio', avg: '~ Media mercado', high: '⚠ Estás pagando de más' },
+      influencer: { good: '✓ Estás cobrando bien', avg: '~ Media mercado', high: '⚠ Por encima de mercado' }
+    },
+    engBadge: {
+      brand: { good: '✓ Alta engagement', avg: '~ Engagement media', low: '⚠ Engagement baja' },
+      influencer: { good: '✓ Tu engagement es alta', avg: '~ Tu engagement es media', low: '⚠ Tu engagement es baja' }
+    },
+    higherBadge: {
+      brand: { good: '✓ Bueno', avg: '~ Media', low: '⚠ Bajo' },
+      influencer: { good: '✓ Bueno', avg: '~ Media', low: '⚠ Bajo' }
+    }
+  };
+
+  var FIELD_COPY = {
+    videoPieces: {
+      label: { brand: 'Nº de piezas', influencer: 'Nº de piezas' },
+      hint: { brand: 'Cuántos vídeos incluye la colaboración', influencer: 'Cuántos vídeos vas a entregar' },
+      tooltip: {
+        brand: 'Acuerda con el influencer cuántas piezas de vídeo (Reels, TikToks, Shorts) se incluyen. Más piezas = mejor precio unitario.',
+        influencer: 'Define cuántas piezas de vídeo entregarás. Tip: ofrece packs (2-3 vídeos) para subir el ticket medio.'
+      }
+    },
+    videoImpressions: {
+      label: { brand: 'Impresiones estimadas del creador', influencer: 'Tus impresiones medias' },
+      hint: { brand: 'Media de views por pieza del influencer', influencer: 'Media de views de tus últimos vídeos' },
+      tooltip: {
+        brand: 'Pide al influencer sus estadísticas de los últimos 10 vídeos en TikTok Analytics / Instagram Insights. Usa la mediana, no la media (evita outliers virales).',
+        influencer: 'Ve a TikTok Analytics → Contenido → Media de visualizaciones de tus últimos 10 vídeos. Usa la mediana para evitar que un vídeo viral infle la cifra.'
+      }
+    },
+    videoCPM: {
+      label: { brand: 'CPM objetivo (€)', influencer: 'CPM que quieres cobrar (€)' },
+      hint: { brand: 'Lo que pagas por cada 1.000 impresiones', influencer: 'Lo que cobras por cada 1.000 impresiones' },
+      tooltip: {
+        brand: 'El CPM (Coste por Mil) es el precio por cada 1.000 impresiones. Consulta la tabla de referencia más abajo. Un CPM verde es buen precio para ti.',
+        influencer: 'El CPM es lo que cobras por cada 1.000 visualizaciones. Consulta la tabla de referencia más abajo. No bajes del rango "bueno" o infravaloras tu trabajo.'
+      }
+    },
+    videoAdjust: {
+      label: { brand: 'Ajuste manual (%)', influencer: 'Ajuste manual (%)' },
+      hint: { brand: '+/- sobre CPM base (negociación)', influencer: '+/- sobre CPM base (ajusta según tu nicho)' },
+      tooltip: {
+        brand: 'Ajusta el CPM al alza o baja. Subir: nicho premium, creador muy alineado. Bajar: relación a largo plazo, mucho volumen.',
+        influencer: 'Sube si tu nicho es premium (finanzas, tech, salud) o tienes audiencia muy segmentada. Baja si ofreces un pack grande o relación a largo plazo.'
+      }
+    },
+    storySets: {
+      label: { brand: 'Nº de sets de stories', influencer: 'Nº de sets de stories' },
+      hint: { brand: 'Sets de 3-5 stories cada uno', influencer: 'Sets de 3-5 stories cada uno' },
+      tooltip: {
+        brand: 'Un "set" suele ser 3-5 stories que cuentan una micro-historia sobre tu producto. Son efímeros (24h) pero generan conexión cercana.',
+        influencer: 'Un set son 3-5 stories con una narrativa. Tip: cobra stories por separado del vídeo, no las regales como "extra".'
+      }
+    },
+    storyImpressions: {
+      label: { brand: 'Impresiones medias por set', influencer: 'Tus impresiones medias por set' },
+      hint: { brand: 'Views medias de las stories del influencer', influencer: 'Views medias de tus stories' },
+      tooltip: {
+        brand: 'Las stories tienen menos views que los vídeos. Pide la captura de "Visualizaciones" de stories de la última semana en Instagram Insights.',
+        influencer: 'Ve a Instagram Insights → Stories → Visualizaciones medias. Suelen ser un 20-40% de tus impresiones de Reels.'
+      }
+    },
+    storyCPM: {
+      label: { brand: 'CPM stories (€)', influencer: 'CPM que cobras por stories (€)' },
+      hint: { brand: 'Normalmente 25-40% menos que vídeo', influencer: 'Normalmente 25-40% menos que tu CPM de vídeo' },
+      tooltip: {
+        brand: 'El CPM de stories es más bajo que el de vídeo porque duran 24h. Si lo dejas vacío, se calcula automáticamente con el descuento de abajo.',
+        influencer: 'Si dejas vacío, se calcula automático con el descuento. Tip: no bajes más del 40% respecto a tu CPM de vídeo.'
+      }
+    },
+    storyDiscount: {
+      label: { brand: 'Dcto. stories vs vídeo (%)', influencer: 'Dcto. stories vs vídeo (%)' },
+      hint: { brand: 'Habitual: 25-40%', influencer: 'Habitual: 25-40%' },
+      tooltip: {
+        brand: 'Descuento automático del CPM de stories respecto al de vídeo. Solo aplica si no introduces un CPM de stories manualmente.',
+        influencer: 'Descuento automático de tu CPM de stories respecto al de vídeo. Solo aplica si no introduces un CPM de stories manualmente.'
+      }
+    },
+    cpeFollowers: {
+      label: { brand: 'Seguidores del creador', influencer: 'Tus seguidores' },
+      hint: { brand: 'Total de seguidores en la plataforma', influencer: 'Tu total de seguidores' },
+      tooltip: {
+        brand: 'Seguidores totales del perfil del influencer en la plataforma seleccionada. Puedes verlo directamente en su perfil público.',
+        influencer: 'Tu número total de seguidores. Recuerda que más seguidores no siempre significa mejor engagement rate.'
+      }
+    },
+    cpeEngRate: {
+      label: { brand: 'Tasa de engagement (%)', influencer: 'Tu tasa de engagement (%)' },
+      hint: { brand: '(Likes + comments + shares) / seguidores', influencer: '(Likes + comments + shares) / seguidores' },
+      tooltip: {
+        brand: 'Pide al influencer su engagement rate o calcúlalo: (media de likes+comments+shares de últimos 10 posts) / seguidores × 100. Herramientas como Not Just Analytics lo calculan gratis.',
+        influencer: 'Ve a TikTok Analytics → Resumen → Engagement rate. O calcula: (media interacciones últimos 10 posts) / seguidores × 100. También puedes usar Not Just Analytics.'
+      }
+    },
+    cpePosts: {
+      label: { brand: 'Nº de publicaciones', influencer: 'Nº de publicaciones' },
+      hint: { brand: 'Publicaciones incluidas en la campaña', influencer: 'Publicaciones que vas a entregar' },
+      tooltip: {
+        brand: 'Número de piezas de contenido que publicará el influencer como parte de la campaña de engagement.',
+        influencer: 'Cuántas publicaciones entregarás. Tip: más posts = puedes ofrecer un precio por unidad ligeramente mejor.'
+      }
+    },
+    cpeTargetCPE: {
+      label: { brand: 'CPE objetivo (€)', influencer: 'CPE que quieres cobrar (€)' },
+      hint: { brand: 'Lo que pagas por cada interacción', influencer: 'Lo que cobras por cada interacción' },
+      tooltip: {
+        brand: 'El CPE (Coste por Engagement) es lo que pagas por cada like, comment, share o save. Consulta la tabla de referencia más abajo.',
+        influencer: 'El CPE es lo que cobras por cada interacción real. No bajes del rango "bueno" de la tabla de referencia.'
+      }
+    },
+    cpaReach: {
+      label: { brand: 'Impresiones esperadas', influencer: 'Tus impresiones esperadas' },
+      hint: { brand: 'Impresiones totales esperadas del contenido', influencer: 'Impresiones totales que esperas generar' },
+      tooltip: {
+        brand: 'Impresiones totales que esperas de una publicación del influencer. Pide su media de views de los últimos 10 vídeos como referencia.',
+        influencer: 'Usa tu media de visualizaciones como referencia. Sé conservador para que el CPA resultante sea realista.'
+      }
+    },
+    cpaPosts: {
+      label: { brand: 'Nº de publicaciones', influencer: 'Nº de publicaciones' },
+      hint: { brand: 'Piezas de contenido en la campaña', influencer: 'Piezas de contenido que entregas' },
+      tooltip: {
+        brand: 'Más publicaciones dan más oportunidades de conversión y ayudan a estabilizar los resultados.',
+        influencer: 'Más posts estabilizan tus conversiones. En CPA, el volumen reduce la variabilidad.'
+      }
+    },
+    cpaCTR: {
+      label: { brand: 'CTR estimado (%)', influencer: 'Tu CTR estimado (%)' },
+      hint: { brand: '% de personas que hacen clic en el link', influencer: '% de tu audiencia que hace clic en tus links' },
+      tooltip: {
+        brand: 'Click-Through Rate: qué % de las impresiones hacen clic. En influencer marketing, el CTR medio es 0.5-2%. Depende del CTA y formato.',
+        influencer: 'Tu Click-Through Rate. Si has hecho campañas anteriores con link, usa ese dato. Si no, empieza con el valor sugerido.'
+      }
+    },
+    cpaConvRate: {
+      label: { brand: 'Tasa de conversión (%)', influencer: 'Tasa de conversión estimada (%)' },
+      hint: { brand: '% de clics que acaban en compra/registro', influencer: '% de clics que convierten' },
+      tooltip: {
+        brand: 'Qué % de los clics acaba comprando o registrándose. Depende más de tu landing page que del influencer. Media: 1-3% en e-commerce.',
+        influencer: 'La conversión depende más de la landing page del cliente que de ti. Usa este dato para demostrar al cliente el valor esperado.'
+      }
+    },
+    cpaTargetCPA: {
+      label: { brand: 'CPA objetivo (€)', influencer: 'CPA que quieres cobrar (€)' },
+      hint: { brand: 'Lo que pagas por cada conversión', influencer: 'Lo que cobras por cada conversión' },
+      tooltip: {
+        brand: 'Coste por Conversión. Compáralo con tus otros canales (Meta Ads, Google Ads). Si el CPA influencer es similar o menor, es buen deal.',
+        influencer: 'El CPA es lo que cobras por cada conversión. Tip: si el cliente paga €15-20 CPA en Meta Ads, puedes pedir un CPA similar por la confianza orgánica.'
+      }
+    }
+  };
+
   // ═══ DOM REFS ═══
   var getEl = function(id) { return document.getElementById(id); };
   var root = getEl('tkoc-cpm-root');
@@ -1517,6 +1834,7 @@ html, body {
   var currentPlatform = 'tiktok';
   var currentTier = 'micro';
   var currentPreset = 'custom';
+  var currentRole = 'brand';
 
   // ═══════════════════════════════════════════
   //  UTILITIES
@@ -1602,12 +1920,6 @@ html, body {
   // ═══════════════════════════════════════════
   //  MODE SWITCHING
   // ═══════════════════════════════════════════
-  var SUBTITLES = {
-    cpm: 'Calcula cuánto debe cobrar un influencer basado en CPM (coste por mil impresiones).',
-    cpe: 'Calcula cuánto debe cobrar un influencer basado en CPE (coste por engagement).',
-    cpa: 'Calcula cuánto debe cobrar un influencer basado en CPA (coste por conversión).'
-  };
-
   function updateModeVisibility() {
     var cards = root.querySelectorAll('[data-show-mode]');
     for (var i = 0; i < cards.length; i++) {
@@ -1617,8 +1929,51 @@ html, body {
   }
 
   function updateHeader() {
-    getEl('headerSubtitle').textContent = SUBTITLES[currentMode] || '';
+    getEl('headerSubtitle').textContent = ROLE_COPY.subtitle[currentRole][currentMode] || '';
+    var mainLabel = getEl('resultMainLabel');
+    if (mainLabel) mainLabel.textContent = ROLE_COPY.resultLabel[currentRole];
   }
+
+  // ═══ ROLE SWITCHING ═══
+  function updateRole() {
+    updateHeader();
+    // Update all field labels
+    var labelEls = root.querySelectorAll('[data-field-label]');
+    for (var i = 0; i < labelEls.length; i++) {
+      var fid = labelEls[i].getAttribute('data-field-label');
+      var fc = FIELD_COPY[fid];
+      if (fc && fc.label[currentRole]) labelEls[i].textContent = fc.label[currentRole];
+    }
+    // Update all hints
+    var hintEls = root.querySelectorAll('[data-field-hint]');
+    for (var j = 0; j < hintEls.length; j++) {
+      var fid2 = hintEls[j].getAttribute('data-field-hint');
+      var fc2 = FIELD_COPY[fid2];
+      if (fc2 && fc2.hint[currentRole]) hintEls[j].textContent = fc2.hint[currentRole];
+    }
+    // Update all tooltip contents
+    var tooltipEls = root.querySelectorAll('[data-tooltip-content]');
+    for (var k = 0; k < tooltipEls.length; k++) {
+      var fid3 = tooltipEls[k].getAttribute('data-tooltip-content');
+      var fc3 = FIELD_COPY[fid3];
+      if (fc3 && fc3.tooltip[currentRole]) tooltipEls[k].textContent = fc3.tooltip[currentRole];
+    }
+  }
+
+  getEl('roleSelector').addEventListener('click', function(e) {
+    var btn = e.target.closest('.role-btn');
+    if (!btn || !btn.dataset.role) return;
+    var allBtns = root.querySelectorAll('.role-btn');
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].classList.remove('active');
+      allBtns[i].setAttribute('aria-checked', 'false');
+    }
+    btn.classList.add('active');
+    btn.setAttribute('aria-checked', 'true');
+    currentRole = btn.dataset.role;
+    updateRole();
+    calculate();
+  });
 
   getEl('modeToggle').addEventListener('click', function(e) {
     var btn = e.target.closest('.toggle-btn');
@@ -1633,6 +1988,7 @@ html, body {
     currentMode = btn.dataset.mode;
     updateModeVisibility();
     updateHeader();
+    updateRole();
     buildPresetChips();
     buildResultRows();
     updateSuggestions();
@@ -1670,13 +2026,14 @@ html, body {
     var el = getEl(containerId);
     if (!el) return;
     if (value <= 0 || isNaN(value)) { el.innerHTML = ''; return; }
-    var level, label, cssClass;
+    var labels = ROLE_COPY.recBadge[currentRole];
+    var label, cssClass;
     if (value <= ranges.good[1]) {
-      label = '✓ Buen precio'; cssClass = 'rec-good';
+      label = labels.good; cssClass = 'rec-good';
     } else if (value <= ranges.avg[1]) {
-      label = '~ Media mercado'; cssClass = 'rec-avg';
+      label = labels.avg; cssClass = 'rec-avg';
     } else {
-      label = '⚠ Por encima'; cssClass = 'rec-high';
+      label = labels.high; cssClass = 'rec-high';
     }
     el.innerHTML = '<span class="rec-badge ' + cssClass + '">' + label + '</span>';
   }
@@ -1685,12 +2042,13 @@ html, body {
     var el = getEl(containerId);
     if (!el) return;
     if (value <= 0 || isNaN(value)) { el.innerHTML = ''; return; }
+    var labels = ROLE_COPY.engBadge[currentRole];
     if (value >= ranges.good[0]) {
-      el.innerHTML = '<span class="rec-badge rec-good">✓ Alta engagement</span>';
+      el.innerHTML = '<span class="rec-badge rec-good">' + labels.good + '</span>';
     } else if (value >= ranges.avg[0]) {
-      el.innerHTML = '<span class="rec-badge rec-avg">~ Engagement media</span>';
+      el.innerHTML = '<span class="rec-badge rec-avg">' + labels.avg + '</span>';
     } else {
-      el.innerHTML = '<span class="rec-badge rec-high">⚠ Engagement baja</span>';
+      el.innerHTML = '<span class="rec-badge rec-high">' + labels.low + '</span>';
     }
   }
 
@@ -1698,12 +2056,13 @@ html, body {
     var el = getEl(containerId);
     if (!el) return;
     if (value <= 0 || isNaN(value)) { el.innerHTML = ''; return; }
+    var labels = ROLE_COPY.higherBadge[currentRole];
     if (value >= ranges.good[0]) {
-      el.innerHTML = '<span class="rec-badge rec-good">✓ Bueno</span>';
+      el.innerHTML = '<span class="rec-badge rec-good">' + labels.good + '</span>';
     } else if (value >= ranges.avg[0]) {
-      el.innerHTML = '<span class="rec-badge rec-avg">~ Media</span>';
+      el.innerHTML = '<span class="rec-badge rec-avg">' + labels.avg + '</span>';
     } else {
-      el.innerHTML = '<span class="rec-badge rec-high">⚠ Bajo</span>';
+      el.innerHTML = '<span class="rec-badge rec-high">' + labels.low + '</span>';
     }
   }
 
@@ -1838,6 +2197,34 @@ html, body {
     body.classList.toggle('open', isOpen);
     trigger.setAttribute('aria-expanded', String(isOpen));
   });
+
+  // ═══════════════════════════════════════════
+  //  TOOLTIP BEHAVIOR
+  // ═══════════════════════════════════════════
+  (function() {
+    function closeAllTooltips() {
+      var triggers = root.querySelectorAll('.tooltip-trigger.active');
+      for (var i = 0; i < triggers.length; i++) triggers[i].classList.remove('active');
+    }
+    root.addEventListener('click', function(e) {
+      var trigger = e.target.closest('.tooltip-trigger');
+      if (trigger) {
+        e.stopPropagation();
+        var wasActive = trigger.classList.contains('active');
+        closeAllTooltips();
+        if (!wasActive) trigger.classList.add('active');
+        return;
+      }
+      closeAllTooltips();
+    });
+    root.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeAllTooltips();
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('tooltip-trigger')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+  })();
 
   // ═══════════════════════════════════════════
   //  CUSTOM FIELDS TOGGLE
@@ -2137,7 +2524,8 @@ html, body {
     var c = root._lastCalc;
     if (!c) return;
     var modeLabel = c.mode === 'cpm' ? '💰 PRICING CPM' : c.mode === 'cpe' ? '❤️ PRICING CPE' : '🎯 PRICING CPA';
-    var parts = [modeLabel + ' — DESGLOSE', '━━━━━━━━━━━━━━━━━━━━━', 'Plataforma: ' + c.platform.toUpperCase() + ' | Tier: ' + c.tier, ''];
+    var roleLabel = currentRole === 'influencer' ? ' (Influencer)' : ' (Marca)';
+    var parts = [modeLabel + roleLabel + ' — DESGLOSE', '━━━━━━━━━━━━━━━━━━━━━', 'Plataforma: ' + c.platform.toUpperCase() + ' | Tier: ' + c.tier, ''];
 
     if (c.mode === 'cpm') {
       parts.push('Base vídeo: ' + formatEur(c.baseVideo));
@@ -2185,6 +2573,7 @@ html, body {
   // ═══════════════════════════════════════════
   function serializeState() {
     var params = new URLSearchParams();
+    params.set('role', currentRole);
     params.set('m', currentMode);
     params.set('p', currentPlatform);
     params.set('t', currentTier);
@@ -2225,6 +2614,17 @@ html, body {
     if (!search || search.length < 2) return false;
     var params = new URLSearchParams(search);
     if (!params.has('p') && !params.has('m')) return false;
+
+    // Role
+    if (params.has('role')) {
+      currentRole = params.get('role');
+      var roleBtns = root.querySelectorAll('.role-btn');
+      for (var r = 0; r < roleBtns.length; r++) {
+        var isR = roleBtns[r].dataset.role === currentRole;
+        roleBtns[r].classList.toggle('active', isR);
+        roleBtns[r].setAttribute('aria-checked', String(isR));
+      }
+    }
 
     // Mode first
     if (params.has('m')) {
@@ -2312,6 +2712,13 @@ html, body {
     currentPlatform = 'tiktok';
     currentTier = 'micro';
     currentPreset = 'custom';
+    currentRole = 'brand';
+    var roleBtns = root.querySelectorAll('.role-btn');
+    for (var r = 0; r < roleBtns.length; r++) {
+      var isR = roleBtns[r].dataset.role === 'brand';
+      roleBtns[r].classList.toggle('active', isR);
+      roleBtns[r].setAttribute('aria-checked', String(isR));
+    }
 
     var platformBtns = root.querySelectorAll('.platform-btn');
     for (var i = 0; i < platformBtns.length; i++) {
@@ -2349,6 +2756,7 @@ html, body {
 
     buildPresetChips();
     updateSuggestions();
+    updateRole();
     calculate();
     showToast('Valores reseteados');
   }
@@ -2363,6 +2771,7 @@ html, body {
   buildResultRows();
   var hadParams = deserializeState();
   updateSuggestions();
+  updateRole();
   calculate();
 
   if (hadParams) {
